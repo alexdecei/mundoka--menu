@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MundoKaï — La part des fées</title>
+<link rel="stylesheet" href="reference/encre.css"><link rel="stylesheet" href="edition/scene.css"><link rel="stylesheet" href="v3/lisiere.css"><link rel="stylesheet" href="production/ui/ambre.css"><link rel="stylesheet" href="production/ui/climat.css"><link rel="stylesheet" href="production/ui/itineraire.css"></head>
+<body><noscript style="position:fixed;inset:0;z-index:90;background:#102019;color:ivory;padding:12%;font:24px serif">Téléchargez ce fichier, puis ouvrez-le avec Chrome, Firefox ou Edge. Cet aperçu ne permet pas de lancer la scène.</noscript><main id="ecran">
+<section id="home"><div class="sigle">
+<div class="emblem"><div class="sceau"><b></b><i></i><i></i><i></i><i></i></div></div>
+<h1>MundoKaï</h1><div class="sous">La part des fées</div>
+<nav><button id="new" class="selected">Nouvelle partie</button><button id="amb">Ambiances</button><button id="help">Commandes</button></nav>
+</div></section>
+<section id="cast" hidden>
+<div id="canopy" aria-hidden="true"></div>
+<div id="halo" aria-hidden="true"><canvas id="dial" width="1040" height="1040"></canvas></div>
+<div id="figure" aria-hidden="true"><div class="face"></div><div class="face"></div></div>
+<div id="tint"></div>
+<div id="mast"><div class="emblem"><div class="sceau"><b></b><i></i><i></i><i></i><i></i></div></div>Choix du personnage</div>
+<button id="back">Retour</button>
+<article id="fiche" aria-live="polite">
+<div class="identity"><h2 id="who"></h2><div id="metier"></div></div>
+<div id="stats"></div>
+<div class="band">Pouvoirs</div>
+<div id="gifts"></div>
+<div class="band">Personnalité</div><p id="nature"></p>
+<div class="band">Histoire</div><p id="story"></p>
+</article>
+<aside id="saying"></aside>
+<footer>
+<div id="assign"><span id="nombre"></span><button id="choisir"></button></div>
+<div id="strip" role="group" aria-label="Personnages"></div>
+<button id="partir">Commencer</button></footer></section>
+<section id="parade" hidden><div class="art"><div id="visage"></div></div><div id="short"><span id="role"></span><h2 id="nom"></h2><p id="mot"></p><span id="joueur"></span></div></section>
+<section id="pays" hidden><img alt=""><img alt=""><canvas id="eau" width="1280" height="720" aria-hidden="true"></canvas><canvas id="ciel" aria-hidden="true"></canvas><button hidden id="montrerEffets">Effets · E</button><div id="phrase"></div></section>
+<canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="atlas"><div class="aidetitre">Ambiances</div><div id="lieux"></div><div class="contes"><span>Interludes</span><div id="recits"></div></div>
+<div class="options"><button id="retourA">Retour</button><button id="ouvrirEffets">Effets du décor</button><button id="son">Son activé</button><button id="anim">Mouvement activé</button></div></dialog>
+<dialog id="climat" aria-label="Effets du décor"><div class="cielTitre">Effets du décor<button id="finEffets" autofocus>Fermer ×</button></div><div class="effets" id="panneau"></div></dialog>
+<dialog id="aide"><div class="aidetitre">Commandes</div><dl>
+<dt>← →</dt><dd>Parcourir les portraits</dd><dt>A · V</dt><dd>Ambiances · Mouvement</dd>
+<dt>Entrée</dt><dd>Choisir ou libérer</dd><dt>Espace</dt><dd>Commencer ou mettre en pause</dd>
+<dt>R</dt><dd>Ouvrir la régie</dd><dt>B</dt><dd>Faire le noir ou rétablir</dd>
+<dt>E · X</dt><dd>Effets du décor · Éclair</dd><dt>1 – 3</dt><dd>Afficher les paysages</dd><dt>F · M</dt><dd>Plein écran · Son</dd>
+<dt>Échap</dt><dd>Revenir en arrière</dd></dl><p id="pop" hidden>Autorisez les fenêtres surgissantes pour ouvrir la régie.</p><button id="fermer">Fermer</button></dialog>
+<div id="noir" hidden></div></main>
+<script src="reference/data.js"></script><script src="v3/personnages.js"></script><script src="production/ui/fiches.js"></script><script src="production/ui/eclats.js"></script><script src="production/ui/jeu.js"></script><script src="production/ui/climat.js"></script><script src="production/ui/ciel.js"></script><script src="production/ui/ambiance.js"></script></body></html>

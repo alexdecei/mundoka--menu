@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MundoKaï — Régie de scène</title><link rel="stylesheet" href="reference/encre.css"><link rel="stylesheet" href="edition/regie.css"><link rel="stylesheet" href="v3/regie.css">
+<link rel="stylesheet" href="production/ui/climat.css"><link rel="stylesheet" href="production/ui/itineraire.css"><style>#reg{place-items:normal}#mix{display:flex;align-items:center;gap:12px;margin-bottom:12px}#mix input{width:26%;padding:0;accent-color:#e4ba79}#reg #mix button{color:#f4d6a5;font-size:15px}#seq{grid-template-columns:repeat(3,minmax(0,1fr))}</style><body><div id="reg"><div class="top"><h3>MundoKaï</h3><span id="etat" role="status">Aperçu seul</span></div>
+<div id="live"><img alt=""><div><small>À l’écran</small><span></span></div></div>
+<div class="commands"><button id="prev">↶ &nbsp; Retour</button><button id="black">Faire le noir</button></div>
+<small id="ambiance"></small><div id="mix"><button id="son">Son</button><input id="gain" aria-label="Volume" type="range" min="0" max="100" value="52"><button id="motion">Mouvement</button></div>
+<details id="weatherDesk" hidden><summary>Effets du décor</summary><div id="consoleCiel" class="effets"></div></details><div id="seq" class="commands" hidden><button id="pause">Pause</button><button id="next">Avancer</button><button id="skip">Passer l’intro</button></div>
+<div id="castPanel" hidden>
+<div id="roster"></div>
+<form><label for="player">Prénom du joueur · facultatif</label>
+<div id="field"><input id="player" maxlength="24" autocomplete="off"><button id="reserve">Choisir</button></div></form>
+<div id="group"></div><button id="drop" hidden>Libérer</button>
+</div>
+<div id="scenes"><label>Préparer une scène</label><div id="tiles"></div><div id="chapitres"><label>Interludes</label><div id="recits"></div></div></div>
+<div class="commands"><button id="toHome">Écran titre</button><button id="toCast">Personnages</button></div>
+<div id="dock"><button id="go"></button><div id="tips">Pour relier les deux fenêtres, pressez R sur l’écran du jeu.</div><div id="err" role="alert"></div></div></div>
+<script src="reference/data.js"></script><script src="production/ui/climat.js"></script><script src="production/ui/pupitre.js"></script></body></html>

@@ -1,0 +1,28 @@
+body{display:block;height:auto;background:#06100f;font:17px J}#reg{margin:auto;max-width:470px;padding:14px 18px 0;background:linear-gradient(180deg,#0d211d,#07120f);min-height:100dvh}
+h3{margin:0;font:35px CG}label,small,#etat{font:13px J;letter-spacing:.13em;text-transform:uppercase;display:block;color:var(--mist)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#etat{color:#ebc690;letter-spacing:.1em}#etat.ok{color:#bde1c6}#etat.ok:before{content:'◆';margin-right:8px;font-size:10px}
+#live{position:relative;background:black;height:clamp(120px,22dvh,210px);margin:0 0 12px;overflow:hidden}
+#live img{width:100%;height:100%;object-fit:cover}
+#live>div{position:absolute;inset:auto 0 0;padding:40px 13px 10px;background:linear-gradient(transparent,#030806eb 80%)}#live span{display:block;font:29px/1.1 CG;margin-top:3px}
+#live small{color:#ffe5b5;font-size:12px;letter-spacing:.17em}
+#tiles,.commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.commands{margin-bottom:16px}
+#reg button{padding:0;text-align:center;min-height:48px;line-height:1.2}
+#reg button:focus-visible{outline:2px solid ivory;outline-offset:3px}
+#tiles{margin:10px 0 14px;gap:12px}
+#tiles button{display:flex;position:relative;align-items:flex-end;text-align:left;background:#102622;color:var(--ivory);height:clamp(70px,11.3dvh,110px)}
+#tiles button:last-child{grid-column:span 2;height:clamp(54px,8.6dvh,78px)}
+#tiles img{width:100%;height:100%;display:block;object-fit:cover}
+#tiles button span{position:absolute;bottom:0;left:0;right:0;font-size:17px;padding:24px 8px 7px;background:linear-gradient(transparent,#051010e8)}
+#tiles button[aria-pressed=true]{outline:2px solid var(--copper);outline-offset:2px}
+#tiles button[aria-pressed=true]:after{content:'◆';font-size:13px;text-align:center;width:22px;line-height:24px;position:absolute;top:0;right:0;color:#131d15;background:var(--copper)}
+#dock{position:sticky;bottom:0;background:#081713;padding:10px 0 max(12px,env(safe-area-inset-bottom))}
+#go{background:#ffdfaa;color:var(--ink);font:19px J;width:100%;min-height:52px!important}
+#go:disabled{background:#28443d;color:#d4e2d9;cursor:default}
+.commands button{border:1px solid #546962}#black{background:#020606}#black[aria-pressed=true]{color:var(--copper);border-color:var(--copper)}
+#tips{font-size:14px;color:#bfccc6;padding-top:10px;line-height:1.25}
+.commands button:disabled{opacity:.55;cursor:default}
+#tiles .knight,#live .knight{background:linear-gradient(90deg,#06150f 0%,transparent 55%),url(../pack/peintures/compagnie-b.webp) 100% 24%/302% auto;width:100%;height:100%}
+#tiles .knight{background-position:0,100% 27%;background-size:auto,180% auto;mask-image:linear-gradient(90deg,transparent 35%,#000 55%)}
+@media(max-height:760px){#reg{padding-top:8px}.commands{margin-bottom:10px}.top{margin-bottom:7px}#live{height:17dvh}#tiles{margin-bottom:9px;gap:10px}}

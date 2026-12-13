@@ -1,0 +1,81 @@
+MundoKaï — La part des fées • version 6
+=======================================
+Extraire tout le ZIP, puis ouvrir index.html. Aucun logiciel à installer.
+Ne pas ouvrir PUPITRE.html tout seul : il a besoin de la fenêtre du jeu.
+Une seule fenêtre suffit. La version autonome MundoKai-V6.html est équivalente.
+
+Les nouveaux tableaux
+----------------------
+A : huit vignettes publiques, dont la carte. Flèches et Entrée ou clic.
+Chaque image reste en place sans limite de temps. Clic ou flèche sur le
+décor : passer à un autre lieu. Aucun secret dans la rotation publique.
+R : choisir un tableau dans la régie puis Montrer. Les scènes marquées MJ
+(La clairière et Le Veilleur) demandent une confirmation supplémentaire
+sous 4,5 s. Préparer une vignette ne change pas la projection.
+Le Veilleur ne se lance que depuis la régie. Ouvrir R avant de projeter
+si le navigateur risque d’afficher la fenêtre de régie sur l’écran public.
+
+Les deux interludes de la galerie ou du pupitre démarrent dès le clic :
+La cloche (~22 s) finit au camp, Le manteau rouge (~23 s) aux archives.
+Espace : pause/reprise. Flèche : avancer. Dans la régie, Avancer permet
+de rester en pause ; Passer laisse le dernier décor sans texte.
+Les récits sont facultatifs. Voir CARNET-MJ.txt pour le jeu à la table.
+
+Essayer en 30 secondes
+-----------------------
+E depuis le titre ouvre le large et les effets. Choisir Présage, puis Bleu.
+Appuyer sur E pour fermer. X lance un éclair à la demande. Pour un effet moins
+spectaculaire, choisir Sous-bois et ramener les lucioles à zéro.
+
+En séance
+---------
+A : galerie des paysages. E : effets du paysage ; panneau visible sur la TV.
+R : régie dans une seconde fenêtre du même PC. Déployer « Effets du décor »
+pour agir en direct sans afficher les réglages au public. Utiliser un bureau
+étendu, pas dupliqué. Garder la régie sur le portable et F sur la TV.
+Si le navigateur bloque le pupitre, autoriser la fenêtre surgissante.
+M : son. V : mouvement ou image fixe. B : noir et silence, puis restauration.
+1 : le large. 2 : le quai. 3 : carte fixe. 5 : chevalier.
+MJ : accès à la clairière sur double confirmation dans la régie,
+ou Maj + touche 4 de la rangée haute. Les fichiers ne sont pas confidentiels.
+
+Le paysage à l'écran est la cible des réglages, pas la vignette préparée.
+Changer de lieu n'efface pas son mélange ; recharger la page efface la séance.
+Les changements sont immédiats, avec un fondu de transition. Les effets ne
+s'appliquent ni à la carte, ni aux portraits, ni au menu titre.
+
+Composition
+-----------
+Les cinq recettes remplacent le mélange du lieu : Sous-bois, Givre, Orage,
+Présage, Féerie. On peut les retoucher avec les curseurs. Cliquer sur le nom
+d'un calque le coupe ou le réactive. L'intensité est comprise entre 0 et 100.
+Brume : trois nappes de profondeur. Ombres ailées : passages intermittents.
+Neige, pluie, feuilles : densité du premier plan. Lucioles : lueurs mobiles.
+Éclairs : décharges automatiques espacées. Aura : arcs continus sur les bords.
+Rouge, bleu et blanc règlent ensemble l'aura et les éclairs. X fonctionne même
+avec le curseur Éclairs à zéro. Les décharges n'ajoutent pas de bruit de tonnerre.
+Tout couper ramène les calques ajoutés à zéro, pas le son ni l'eau native.
+Réinitialiser retrouve le mélange initial de ce lieu. V neutralise aussi les
+animations de base ; si le système demande de réduire les mouvements, utiliser
+V pour les autoriser. Pas d'éclair manuel en mode fixe ou pendant une pause.
+
+Les cinq personnages
+---------------------
+Flèches ou survol pour parcourir. Entrée ou Choisir pour attribuer ou libérer.
+R permet d'ajouter un prénom public. Espace lance le générique et le prologue,
+puis sert de pause. Le pupitre propose aussi l'avance manuelle. Échap revient.
+
+Sources modifiables : production/ui/climat.js contient les réglages, recettes
+et commandes ; ciel.js anime les calques ; climat.css fixe le rendu du panneau.
+Les effets sont calculés localement. Aucune connexion au téléphone.
+
+Pour modifier l’édition
+------------------------
+reference/data.js : noms, textes, ordre des lieux et durée des plans.
+production/ui/ambiance.js : reflets, lumières et raccords sonores.
+Les nouveaux sons sont des créations synthétiques stéréo, pas des prises
+de son naturalistes. Le générateur dans atelier/ est facultatif et nécessite
+NumPy, SciPy et FFmpeg ; ne le lancer que pour régénérer les six fichiers.
+Pour refaire le fichier autonome depuis le ZIP extrait, exécuter :
+python assembler.py MundoKai-V6.html
+Aucune de ces étapes n’est nécessaire pour jouer.

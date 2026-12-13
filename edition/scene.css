@@ -1,0 +1,81 @@
+/* EDITION — océan. La référence V1 reste indépendante. */
+body{background:#020606}
+section{animation:none}
+#home:before{background-image:linear-gradient(90deg,#050f1144,transparent 58%),url(../pack/peintures/rive.webp)}
+.sigle{top:18%;left:5.8%;width:34.2%}
+.sceau{scale:.85;transform:rotate(-8deg)}
+.sceau b{border-radius:100%;box-shadow:0 0 .45cqw .15cqw #fff9b7,0 0 1.4cqw .26cqw #ffa6239c}
+.sceau i{border-radius:100% 10%;background:linear-gradient(to right,#ffe8ba99,transparent);border-width:.07cqw}
+.emblem{display:flex;align-items:center;justify-content:center;gap:1cqw}
+.emblem:before,.emblem:after{content:'';height:1px;width:5cqw;background:linear-gradient(90deg,transparent,#dfb4778c)}
+.emblem:after{rotate:180deg}
+.sceau{margin:0}
+h1{font-size:10cqw;letter-spacing:.11em;margin:.9cqw 0 0 .11em}
+.sous{font-size:3.05cqw;letter-spacing:.035em}
+.sous:before,.sous:after{display:none}
+nav{margin-top:5cqw;gap:.45cqw}
+nav button{font-size:2.35cqw;transition:color .18s;letter-spacing:.022em}
+.selected{color:#ffebbf;text-shadow:0 0 1cqw #e3a25060}
+.selected:before,.selected:after{width:3.3cqw;height:.58cqw;left:-3.35cqw;background:linear-gradient(90deg,transparent,#edc487);box-shadow:none;transform:none;clip-path:polygon(0 42%,79% 42%,90% 0,100% 50%,90% 100%,79% 58%,0 58%)}
+.selected:after{left:auto;right:-3.35cqw;rotate:180deg}
+#cast,#parade{background:linear-gradient(90deg,#051410f2 0%,#071813d9 35%,#11211bbb 48%,#07191555 75%),url(../pack/peintures/vasque.webp) center/cover}
+.art{position:absolute;inset:0 0 0 auto;width:42%;mask-image:linear-gradient(to right,transparent,#000 24%,#000 100%)}
+.art>div{position:absolute;inset:0;background-size:302% auto;background-repeat:no-repeat}
+#cast:after,#parade:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#020a09f5,transparent 22%),linear-gradient(90deg,transparent 90%,#06141030)}
+article,footer,#short{z-index:1}
+article{left:7.1%;top:7.5%;width:44.2%}
+header{display:flex;align-items:center;justify-content:space-between;font-size:1.26cqw;letter-spacing:.16em}
+#nombre{color:var(--copper);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#strip{margin:1.48cqw 0 2cqw;gap:1.07cqw}
+#strip button{width:8cqw;aspect-ratio:1.12;box-shadow:inset 0 0 0 .08cqw #fff3;filter:saturate(.78) brightness(.84);background-size:308% auto;transition:filter .15s}
+#strip button.hot{outline:.145cqw solid #f6cc85;outline-offset:.26cqw;box-shadow:0 0 1.7cqw #f7bd4c33}
+#strip button.hot:before{content:'';position:absolute;bottom:-.7cqw;left:45%;background:#ffe5a7;width:.7cqw;height:.7cqw;rotate:45deg;box-shadow:0 0 .3cqw #000}
+#strip button.taken:after{background:#973819;color:#ffefc1;top:0;bottom:auto;right:.4cqw;padding:0 0 .5cqw;line-height:1.7cqw;width:1.55cqw;font-size:1.2cqw;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+#strip button.taken:not(.hot){filter:none}
+h2{font-size:6.42cqw;line-height:1.03}
+#metier,#role{font:1.35cqw J;color:var(--copper);text-transform:uppercase;letter-spacing:.14em}
+#quote{font-size:2.27cqw;line-height:1.1;margin:1.62cqw 0 1.14cqw;max-width:43.9cqw;height:5.2cqw}
+#don{margin:0;font:2cqw CG;color:#ffdc9c;gap:.9cqw}
+#don:before{width:.68cqw;height:.68cqw;rotate:45deg;background:none;border:1px solid currentColor;box-shadow:inset 0 0 0 .17cqw #0b1c19,inset 0 0 0 .5cqw var(--copper);margin-left:.16cqw}
+#stats{border-top:1px solid #efcc8d52;margin-top:1.75cqw;padding-top:1.2cqw;justify-content:space-between;gap:0;letter-spacing:.09em;font-size:1.27cqw;color:#e5e9d8}
+#stats span{gap:.65cqw}
+#stats i{width:.71cqw;height:.71cqw;border:.09cqw solid #cac8a8;margin-left:.55cqw}
+#stats .filled{background:#ffdf9d;border-color:#ffdf9d}
+footer{left:6.3%;bottom:5%;gap:2.8cqw}
+footer button{font-size:1.34cqw;padding:.55cqw .8cqw;letter-spacing:.09em;color:var(--mist)}
+#choisir,#partir{background:none;color:var(--ivory);padding:.6cqw 1.5cqw;text-shadow:none}
+#choisir{background:linear-gradient(90deg,transparent,#e9bf6f17 15% 85%,transparent);border-block:1px solid #eac2899c;color:#ffe1a3}
+#partir:after{content:'⟶';display:inline-block;margin-left:1cqw;font-family:serif}
+footer button:hover,#choisir:hover,#partir:hover{color:white;text-shadow:0 0 1cqw #ffb25588}
+#short{position:absolute;left:9%;top:38%}
+#nom{font-size:7.55cqw;line-height:1.06;margin-top:.7cqw}
+#mot{margin:1.2cqw 0;font-size:2.85cqw;color:var(--ivory)}
+#pays{background:#020605}
+#pays img{opacity:0}
+#phrase{z-index:2}
+#noir{z-index:9}
+#pays,#parade{cursor:default}
+@media (prefers-reduced-motion:no-preference){
+ .sceau b{animation:light 4s ease-in-out infinite alternate}
+ @keyframes light{to{opacity:.68;scale:.76}}
+}
+/* Dernier passage sur la lisibilité et la tenue à distance */
+#cast:after,#parade:after{background:linear-gradient(0deg,#020a09f5,transparent 25%),radial-gradient(ellipse at 87% 94%,#020606aa,transparent 17%)}
+#strip button.taken:after{font:1.35cqw/1.82cqw J;background:#9c381f;width:1.74cqw;padding-bottom:.56cqw}
+#nombre{text-shadow:0 1px 5px #051514;color:#ffdf9d}
+#quote{max-width:44.2cqw;line-height:1.16;font-size:2.22cqw}
+#stats i{width:.74cqw;height:.74cqw}
+#stats{font-size:1.31cqw}
+#don{margin-top:1.68cqw}
+#hero,#cast,.art{isolation:isolate}
+#partir:after{font-family:CG;content:"→";font-size:1.7cqw;vertical-align:baseline}
+#partir{display:flex;align-items:center}
+#partir:hover,#choisir:hover{background-color:#ffe7c112}
+.sigle{top:19%}
+h1{font-size:10.45cqw;letter-spacing:.085em}
+.sous{font-size:3.18cqw}
+nav{margin-top:4.85cqw}
+#ecran:has(#pays:not([hidden])),#ecran:has(#parade:not([hidden])){cursor:none}
+/* Ne laisser voir que le couvert forestier à l'entrée d'un personnage. */
+#parade{background:linear-gradient(90deg,#051410ef,#0c211ac9 43%,#061410 65%),url(../pack/peintures/vasque.webp) center/cover}
+#cast{background:linear-gradient(90deg,#051410f2 0%,#071813d9 35%,#11211bbb 48%,#071915 66%),url(../pack/peintures/vasque.webp) center/cover}
