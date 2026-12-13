@@ -42,9 +42,11 @@ function refresh(){
  const {black,mode,guest,scene,previous,active,party,names,sequence}=state;
  const cast=mode==='cast'&&!preparing,live=mode==='pays'?scene:guest?knight:-1;
  const actor=mode==='cast'?people[active]:mode==='parade'&&!guest?people.find(p=>p.name===state.voice):null;
- const title=black?'Noir':live>=0?entries[live].label:mode==='cast'?actor.name:mode==='parade'?state.voice:'Écran titre';
+ const title=black?'Noir':live>=0?entries[live].label:mode==='cast'?actor.name:mode==='parade'?state.voice:mode==='compagnie'?'La compagnie':'Écran titre';
  const top=q('#live'),sig=title+'|'+black;
- if(top.dataset.sig!==sig){top.dataset.sig=sig;top.firstElementChild.replaceWith(actor?portrait(actor):tile(Math.max(live,0)));top.firstElementChild.style.opacity=black?0:1}
+ if(top.dataset.sig!==sig){top.dataset.sig=sig;let image=actor?portrait(actor):tile(Math.max(live,0));
+ if(mode==='compagnie'){image=document.createElement('div');image.className='ensembleMJ';party.forEach(i=>image.append(portrait(people[i])))}
+ top.firstElementChild.replaceWith(image);top.firstElementChild.style.opacity=black?0:1}
  q('#live span').textContent=title;q('#black').textContent=black?'Rétablir':'Faire le noir';q('#black').setAttribute('aria-pressed',black);
  q('#prev').disabled=black||(guest?scene<0:previous<0||mode!=='pays');
  q('#castPanel').hidden=!cast;q('#scenes').hidden=cast;q('#seq').hidden=!sequence;

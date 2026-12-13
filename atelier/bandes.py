@@ -113,11 +113,10 @@ def foyer(a,poele=False):
         tap=band(len(x),380,U(1600,5400))*np.exp(-x*6/s)*(1-np.exp(-4200*x))
         place(a,U(0,42),tap,U(-.8,.8),.07+U()**4*1.16)
     if poele:
-        h=layer()
-        for at,root in [(3,146.83),(15,164.81),(29,110)]:
-            for j in [0,1,2,3]:
-                chime(h,at+[0,.42,1.3,1.91][j],root*[1,1.5,2,2.25][j],-.37,U(.28,.65),1.25)
-        a+=.067*norm(room(h,.54,1.4))
+        # Grincements irréguliers des membrures, aucune phrase musicale.
+        for at in [5,13,22,32]:
+            shower(a,at,U(.28,1.18),U(-.9,.9),.29,U(190,275),U(290,417))
+            shower(a,at+.27,.11,U(-.8,.8),.41,104,219)
     else:
         for i in range(24):
             x=time(.73);f=U(2450,3340)
@@ -146,12 +145,23 @@ def son(id):
         h=layer();droplets(h,143 if id=='crypte' else 660,(232,1240),1)
         a+=.066*norm(room(h,1.48,3))
         bed(a,72,81,.16,.41,4.3,.73)
-        for at,f in ([(3,146.83),(15,220),(23,164.81),(32,110)] if id=='crypte' else [(5,73.42),(25,98)]):
-            x=time(9);amp=np.sin(np.pi*x/9)**3
-            wave=sum(np.sin(2*np.pi*(f*i*x+.3*np.sin(x*.81)+.04*np.sin(x*8)))*i**(-1.38) for i in range(1,6))
-            place(a,at,wave*amp,U(-.38,.38),.117)
-        if id=='veilleur':bed(a,470,2350,.069,.71,2.4,.8)
+        if id=='veilleur':
+            for at in [4.1,14.7,30.2]:
+                shower(a,at,4.6,.48,.12,175,580)
+                shower(a,at+1.4,2.4,.51,.076,470,2350)
+    if id=='averse':
+        bed(a,425,1200,.75,.73,1.8,.17)
+        bed(a,1310,4800,.39,.87,2.9,.14)
+        for i in range(1450):
+            x=time(.032)
+            f=U(940,3790)
+            tap=band(len(x),f*.76,f*1.3)*np.exp(-x*177)*(1-np.exp(-4200*x))
+            place(a,U(0,42),tap,U(-1,1),U(.36,2.8))
+    if id=='vent':
+        bed(a,180,585,.21,.6,3,.77)
+        bed(a,551,2300,.043,.6,3,.81)
+        for i in range(14):shower(a,U(0,42),U(1.7,6),U(-1,1),.093,301,880)
     return a
 if __name__=='__main__':
-    for j,key in enumerate(['auberge','pres','passerelle','camp','crypte','veilleur']):
+    for j,key in enumerate(['auberge','pres','passerelle','camp','crypte','veilleur','averse','vent']):
         rng=np.random.default_rng(42+j);export(key,son(key))

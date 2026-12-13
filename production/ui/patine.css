@@ -1,0 +1,61 @@
+/* La lumière est appliquée derrière la météo, les textes et les commandes. */
+#aurore,#lumieres,#lumieres div{position:absolute;inset:0;pointer-events:none}
+#aurore,#lumieres{z-index:2}
+#aurore{background:50% 50% / cover no-repeat;opacity:0}
+#lumieres div{opacity:0}
+#lumieres .matin{background:radial-gradient(ellipse at 68% 12%,#fff5cee0,transparent 58%),linear-gradient(179deg,#70c1e457,#ffce8b59 42%,#c4e6d219)}
+#lumieres .soir{background:radial-gradient(ellipse at 72% 33%,#ffb54592,transparent 47%),linear-gradient(175deg,#652f6d63,#df63284d 40%,#210c2e6e)}
+#lumieres .nuit{background:radial-gradient(ellipse at 78% 6%,#6ca3de2e,transparent 46%),linear-gradient(#041438ca,#0822468a 48%,#010817bc)}
+.soleil{display:flex;align-items:stretch;gap:.22em;padding:.35em 0 .78em;border-bottom:1px solid #c5b88a35;margin-bottom:.75em}
+.soleil .cadence{order:1;font:.92em J;background:#122521;border:1px solid #476359;color:#d9eae1;padding:.1em;cursor:pointer;margin-left:.4em;min-width:0}
+#reg .soleil button,#climat .soleil button{flex:auto;font:.95em J;min-height:2.5em;color:#d2dfd8;border-bottom:2px solid #a4916361}
+#reg .soleil button[aria-pressed=true],#climat .soleil button[aria-pressed=true]{color:#ffe2a6;border-color:#ffcc7c;background:linear-gradient(transparent,#fdd78e19)}
+#climat .soleil button:nth-child(3),#reg .soleil button:nth-child(3){border-color:#f8e1ae}
+#climat .soleil button:nth-child(4),#reg .soleil button:nth-child(4){border-color:#e38857}
+#climat .soleil button:nth-child(5),#reg .soleil button:nth-child(5){border-color:#698bc5}
+#climat{padding:1em 1.22em;font-size:clamp(12px,1.08cqw,18px);width:min(35.6cqw,540px)}
+#climat .piste,#climat .piste .toggle,#climat .piste input{min-height:2.23em;height:2.23em}
+#climat .meteoHead{margin:.27em 0}
+#climat .meteoActions{padding-top:.56em}
+#climat .recettes{margin-bottom:.31em;padding-bottom:.6em}
+#climat .couleurs{margin-bottom:.58em}
+#climat .recettes button{padding:.25em .36em}
+@media(max-width:980px){#climat{width:min(394px,93vw)}}
+@media(max-width:390px){#reg .soleil button,#reg .soleil select{font-size:13px}}
+/* Effigies et sceaux */
+#canopy{background:linear-gradient(90deg,#020e0ded,#041715c5 42%,#04110db2 51%,#03110c30 71%,#04100e57),var(--fond) center / cover}
+#cast[data-personne=maude] #halo,#cast[data-personne=ode] #halo{filter:hue-rotate(15deg)}
+#cast #figure .face{transform-origin:49% 31%;animation:respirer 6.7s ease-in-out infinite alternate}
+@keyframes respirer{from{scale:1;translate:0 0}to{scale:1.009 1.015;translate:.15% -.42%}}
+.medaille{aspect-ratio:1;background:#050806 url(../../pack/peintures/sceaux.webp) calc(.43% + var(--col)*24.78%) center/512% auto no-repeat;clip-path:circle(48.5%);filter:sepia(.14) brightness(1.13)}
+#cast .identity{gap:1.55cqw}
+#insigne{width:5.3cqw;flex:none;margin-left:-.23cqw;margin-right:-.45cqw;mix-blend-mode:screen}
+#cast #fiche{width:51.7%}
+#cast .identity #metier{padding-left:1.48cqw}
+#cast .identity #who{font-size:6.42cqw}
+#cast #figure{filter:drop-shadow(-.45cqw .15cqw 1cqw #07120870)}
+#cast[data-personne=brann] #canopy,#cast[data-personne=senn] #canopy{background-position:center 55%}
+#cast #halo{opacity:.94}
+#cast #tint{background:linear-gradient(to top,#010708 0%,#020b0be6 10%,#040e0fb0 20%,transparent 42%),linear-gradient(90deg,#03110e55,transparent 58%,transparent 89%,#07100c63)}
+#cast #strip button.taken:not(.hot){filter:brightness(.98) saturate(.95);background:var(--or)}
+#cast #strip button.taken:after{background:#ffdf92;color:#182416;box-shadow:0 0 .7cqw #ffc55b}
+#compagnie{background:linear-gradient(#021311b8,#081210b5 49%,#000b0afc 94%),url(../../pack/peintures/rive.webp) center / cover;isolation:isolate;text-align:center;cursor:none}
+#compagnie h2{margin:2.7cqw 0 1.65cqw;font:4.7cqw/1 CG;letter-spacing:-.016em;color:#fff4d8;display:flex;align-items:center;justify-content:center;gap:2.4cqw;text-shadow:0 .2cqw .75cqw #000}
+#compagnie h2:before,#compagnie h2:after{content:'';width:18cqw;height:1px;background:linear-gradient(90deg,transparent,#efd193)}
+#compagnie h2:after{rotate:180deg}
+#cortege{display:flex;justify-content:center;align-items:flex-start;gap:1cqw}
+.banniere{position:relative;width:min(24cqw,calc(89cqw / var(--n)));height:45cqw;animation:devoiler .92s cubic-bezier(.15,.64,.24,1) var(--retard) both}
+.banniere:before,.effigie{position:absolute;inset:0 0 auto;height:29.5cqw;clip-path:polygon(0 6%,50% 0,100% 6%,100% 88%,50% 100%,0 88%)}
+.banniere:before{content:'';background:linear-gradient(#ffe8af,#c79961 17%,#675138 53%,#ffd786)}
+.effigie{top:.12cqw;left:.11cqw;right:.11cqw;height:29.26cqw;background-size:302% auto;background-repeat:no-repeat;box-shadow:inset 0 0 3cqw #04110fad;background-color:#051311}
+.effigie:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 46%,#010c0a99 72%,#020a09 89%),linear-gradient(120deg,var(--ton),transparent 25%);pointer-events:none}
+.banniere .medaille{position:absolute;width:5.95cqw;top:24.48cqw;left:50%;translate:-50%}
+.banniere strong{display:block;font:4cqw/1 CG;padding-top:30.98cqw;text-shadow:0 .3cqw 1cqw black}
+.banniere span{display:block;text-transform:uppercase;letter-spacing:.21em;color:#eac484;font:1.19cqw/1.6 J}
+.banniere em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.74cqw;font:italic 2.03cqw/1.23 CG;color:#eee9d9}
+.banniere em:before{content:'';display:block;width:6cqw;margin:0 auto .65cqw;height:1px;background:linear-gradient(90deg,transparent,#dbc482aa,transparent)}
+@keyframes devoiler{from{opacity:0;transform:translateY(-1.5cqw);filter:brightness(1.47)}to{opacity:1;transform:none;filter:none}}
+#reg #live .ensembleMJ{display:flex;inset:0;gap:2px;padding:0}
+#reg #live .ensembleMJ .buste{position:static;flex:1;background-repeat:no-repeat;background-size:302% auto}
+.still #cast .face,.still .banniere{animation:none}
+#ecran:has(#compagnie:not([hidden])){cursor:none}

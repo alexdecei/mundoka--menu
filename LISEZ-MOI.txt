@@ -1,10 +1,10 @@
-MundoKaï — La part des fées • version 6
+MundoKaï — La part des fées • version 7
 =======================================
 Extraire tout le ZIP, puis ouvrir index.html. Aucun logiciel à installer.
 Ne pas ouvrir PUPITRE.html tout seul : il a besoin de la fenêtre du jeu.
-Une seule fenêtre suffit. La version autonome MundoKai-V6.html est équivalente.
+Une seule fenêtre suffit. La version autonome MundoKai-V7.html est équivalente.
 
-Les nouveaux tableaux
+Les tableaux
 ----------------------
 A : huit vignettes publiques, dont la carte. Flèches et Entrée ou clic.
 Chaque image reste en place sans limite de temps. Clic ou flèche sur le
@@ -23,9 +23,18 @@ Les récits sont facultatifs. Voir CARNET-MJ.txt pour le jeu à la table.
 
 Essayer en 30 secondes
 -----------------------
-E depuis le titre ouvre le large et les effets. Choisir Présage, puis Bleu.
-Appuyer sur E pour fermer. X lance un éclair à la demande. Pour un effet moins
-spectaculaire, choisir Sous-bois et ramener les lucioles à zéro.
+A → Le dernier feu → E → Aube. Fermer avec E, laisser le jour se lever.
+Pour la nuit, choisir la durée AVANT de choisir la lumière : 4 secondes,
+1 minute ou 10 minutes. Original retrouve la peinture native de chaque lieu.
+Au bivouac, Original est la pleine lune, Nuit un bleu plus profond. Aube
+révèle une seconde peinture. Les autres décors utilisent des glacis colorés.
+Le fondu avance uniquement sur le décor affiché, hors pause et écran noir.
+V (image fixe) applique la lumière sans attendre.
+
+Vent anime la végétation et le tissu et ajoute un souffle. Pluie ajoute une
+averse et des rides sur les plans d’eau. Rayons suit les ouvertures du décor.
+Les recettes changent la météo sans changer l’heure. Les réglages sont
+conservés par lieu jusqu’à la fermeture ou l’actualisation de la page.
 
 En séance
 ---------
@@ -54,7 +63,7 @@ Neige, pluie, feuilles : densité du premier plan. Lucioles : lueurs mobiles.
 Éclairs : décharges automatiques espacées. Aura : arcs continus sur les bords.
 Rouge, bleu et blanc règlent ensemble l'aura et les éclairs. X fonctionne même
 avec le curseur Éclairs à zéro. Les décharges n'ajoutent pas de bruit de tonnerre.
-Tout couper ramène les calques ajoutés à zéro, pas le son ni l'eau native.
+Tout couper arrête la météo, pas la lumière ni l’ambiance de base.
 Réinitialiser retrouve le mélange initial de ce lieu. V neutralise aussi les
 animations de base ; si le système demande de réduire les mouvements, utiliser
 V pour les autoriser. Pas d'éclair manuel en mode fixe ou pendant une pause.
@@ -63,7 +72,8 @@ Les cinq personnages
 ---------------------
 Flèches ou survol pour parcourir. Entrée ou Choisir pour attribuer ou libérer.
 R permet d'ajouter un prénom public. Espace lance le générique et le prologue,
-puis sert de pause. Le pupitre propose aussi l'avance manuelle. Échap revient.
+puis sert de pause. À partir de deux personnages, le portrait du groupe
+suit les présentations individuelles. Le pupitre propose aussi l'avance manuelle. Échap revient.
 
 Sources modifiables : production/ui/climat.js contient les réglages, recettes
 et commandes ; ciel.js anime les calques ; climat.css fixe le rendu du panneau.
@@ -75,7 +85,7 @@ reference/data.js : noms, textes, ordre des lieux et durée des plans.
 production/ui/ambiance.js : reflets, lumières et raccords sonores.
 Les nouveaux sons sont des créations synthétiques stéréo, pas des prises
 de son naturalistes. Le générateur dans atelier/ est facultatif et nécessite
-NumPy, SciPy et FFmpeg ; ne le lancer que pour régénérer les six fichiers.
+NumPy, SciPy et FFmpeg ; ne le lancer que pour régénérer les huit fichiers.
 Pour refaire le fichier autonome depuis le ZIP extrait, exécuter :
-python assembler.py MundoKai-V6.html
+python assembler.py MundoKai-V7.html
 Aucune de ces étapes n’est nécessaire pour jouer.

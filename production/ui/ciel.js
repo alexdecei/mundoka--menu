@@ -3,7 +3,7 @@
 const Ciel=(()=>{
  const c=$('#ciel'),g=c.getContext('2d'),W=1280,H=720,TAU=Math.PI*2;
  c.width=W;c.height=H;
- let seed=1199,t=0,last=-1,phase=0,maintenant={},bolt=null,nextBolt=0,flyTime=0,dormant=true;
+ let souffle=0,seed=1199,t=0,last=-1,phase=0,maintenant={},bolt=null,nextBolt=0,flyTime=0,dormant=true;
  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  const mod=(a,b)=>a-b*Math.floor(a/b),lerp=(a,b,s)=>a+(b-a)*s;
  const etats=Climat.initial.map(x=>Climat.base(x));
@@ -74,10 +74,10 @@ const Ciel=(()=>{
    const speed=rain?420+410*d:snow?18+64*d:29+69*d;
    const travel=t*speed+v*840,cy=mod(travel,840)-60;
    const sway=rain?0:(snow?13:47)*Math.sin(t*(.67+h)+phi+v*12);
-   const cx=mod(u*1460+(rain?-.21:.44)*travel+sway+12*Math.sin(t*.53+v*12),1460)-90;
+   const cx=mod(u*1460+(rain?-1:1)*souffle*d+(rain?-.21:.44)*travel+sway+12*Math.sin(t*.53+v*12),1460)-90;
    if(cx<-35||cx>1315||cy<-32||cy>760)continue;
    const fade=Math.min(1,toShow-i)*Math.min(1,a*4);
-   if(rain){g.strokeStyle='#c9e6f4';g.globalAlpha=(.1+d*.24)*fade;g.lineWidth=.25+d*.84;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+4.4*d,cy-21*d);g.stroke()}
+   if(rain){g.strokeStyle='#c9e6f4';g.globalAlpha=(.1+d*.24)*fade;g.lineWidth=.25+d*.84;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+(4.4+maintenant.vent*8)*d,cy-21*d);g.stroke()}
    else if(snow){
     const sz=.46+2.55*d*d;
     g.globalAlpha=fade*(.44+.45*r);g.fillStyle='#fffef6';
@@ -104,12 +104,21 @@ const Ciel=(()=>{
  function strike(color,amp){
   const rgb={bleu:'61,154,255',rouge:'255,56,35',blanc:'243,248,255'}[color];
   const pic=layer(W,H),ink=pic.getContext('2d');
-  const end=scene===3?{x:815+rand()*105,y:422+rand()*45}:scene===1?{x:770+rand()*216,y:364}:{x:662+rand()*288,y:415+rand()*35};
-  const start={x:end.x-275+rand()*465,y:-4};
+  // Limites de l'horizon et des ouvertures dans les intérieurs.
+  const [x,y,largeur,eau,depart]=[
+   [852,465,115,1], [800,392,75,1], [],
+   [639,445,93,1], [164,285,87,0,113], [628,295,115,0],
+   [635,322,151,0], [898,421,173,1], [213,411,58,0,68], [414,491,136,1]
+  ][scene];
+  const end={x:x+rand()*largeur,y:y+rand()*17,eau};
+  const start={x:depart?x-34+rand()*36:end.x-220+rand()*369,y:depart||-4};
+  if(scene===4){
+   ink.beginPath();ink.ellipse(215,228,108,159,0,0,TAU);ink.clip()
+  }
   function glow(x,y,r,amount){
    const f=ink.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,'rgba('+rgb+','+amount+')');f.addColorStop(1,'rgba('+rgb+',0)');ink.fillStyle=f;ink.fillRect(x-r,y-r,2*r,2*r)
   }
-  glow(start.x,32,390,.48);glow(end.x,end.y,89,.48);
+  glow(start.x,Math.max(32,start.y),depart?115:390,.48);glow(end.x,end.y,89,.48);
   function split(a,b,n,noise,out){
    if(!n){out.push(b);return}
    const m={x:(a.x+b.x)/2+(rand()-.5)*noise,y:(a.y+b.y)/2+(rand()-.5)*noise*.47};
@@ -142,7 +151,7 @@ const Ciel=(()=>{
   g.globalAlpha=amp*Math.min(1,age/.13)*Math.exp(-1.85*Math.max(0,age-.38));
   g.drawImage(pic,0,0);
   g.strokeStyle='rgb('+rgb+')';g.lineWidth=1.5;
-  for(let i=0;i<19;i++){const y=end.y+6+i*3,x=end.x+Math.sin(i*23+t*3)*6,s=5+4*Math.sin(i*19+t*4);
+  if(end.eau)for(let i=0;i<19;i++){const y=end.y+6+i*3,x=end.x+Math.sin(i*23+t*3)*6,s=5+4*Math.sin(i*19+t*4);
    g.beginPath();g.moveTo(x-s,y);g.lineTo(x+s,y);g.stroke()}
   g.restore()
  }
@@ -183,6 +192,7 @@ const Ciel=(()=>{
    a=lerp(a,b,1-Math.exp(-dt*3.1));maintenant[k]=Math.abs(b-a)<.006?b:a;
    if(maintenant[k]>0)live=true
   }
+  souffle+=dt*maintenant.vent*(64+34*Math.sin(t*.91));
   if(!live&&!bolt&&dormant)return;
   dormant=!live&&!bolt;g.clearRect(0,0,W,H);
   if(dormant)return;
@@ -193,9 +203,11 @@ const Ciel=(()=>{
    if(cold){g.fillStyle='#badcf7';g.globalAlpha=cold;g.fillRect(0,0,W,H)}
    if(sky){const veil=g.createLinearGradient(0,0,0,H);veil.addColorStop(0,'#051324');veil.addColorStop(1,'#0e192c64');g.fillStyle=veil;g.globalAlpha=sky;g.fillRect(0,0,W,H)}
   }
+  if(maintenant.vent)Patine.ombrage(g,t,scene,maintenant.vent);
+  if(maintenant.rayons)Patine.rayons(g,t,maintenant.rayons,scene);
   if(ombres){flyTime+=dt;shadow(ombres)}
   if(brume)fog(brume);
-  if(pluie)fall(pluie,'pluie');
+  if(pluie){fall(pluie,'pluie');Patine.gouttes(g,t,scene,pluie)}
   if(neige)fall(neige,'neige');
   if(feuilles)fall(feuilles,'feuilles');
   if(feux)sparks(feux);
@@ -209,6 +221,7 @@ const Ciel=(()=>{
   else if(k==='animer'){if(still)motion()}
   else{
    etats[id]=Climat.changer(etats[id],k,v,id);
+   if(k==='heure'||k==='origine')Patine.regler(id,etats[id].heure,etats[id].duree);
    if(k==='vide'||k==='origine'||k==='recette'||(k==='arcs'&&!v)){bolt=null;nextBolt=t+1.25}
    if(k==='couleur'&&etats[id].arcs&&!bolt)nextBolt=t+.52;
   }
@@ -236,5 +249,5 @@ const Ciel=(()=>{
  $('#finEffets').onclick=()=>dlg.close();
  dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()});
  dlg.onclose=()=>{handle.blur();$('#pays').classList.remove('actif')};
- return {paint,open,command,refresh,reveal,bonLieu,snap:()=>bonLieu()?{...etats[scene]}:null}
+ return {paint,open,command,refresh,reveal,bonLieu,vent:()=>maintenant.vent||0,snap:()=>bonLieu()?{...etats[scene]}:null}
 })();

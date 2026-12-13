@@ -3,10 +3,10 @@ function soundLabel(){
  if(silent||volume===0||!$('#noir').hidden)return 'Silence';
  if(mode==='pays'&&scene===2)return 'Carte silencieuse';
  if(!unlocked)return 'Activer le son sur la TV';
- const i=tracks.findIndex(t=>!t.paused&&t.readyState>=2&&t.volume>.01);
+ const i=pistesSon.findIndex((_,j)=>!tracks[j].paused&&tracks[j].readyState>=2&&tracks[j].volume>.01);
  return i<0?'Fondu…':nomsSon[i]
 }
-const tracks=pistesSon.map(id=>{
+const tracks=[...pistesSon,'vent','averse'].map(id=>{
  const el=new Audio('production/son/'+id+'.mp3');el.loop=true;el.volume=0;el.preload='auto';
  el.onerror=()=>{issue='Son indisponible : '+id};return el
 });
@@ -16,14 +16,20 @@ function mix(){
  const sceneMix=mode==='pays'?pistesSon.indexOf(pack.scenes[scene]?.id):mode==='home'?0:2;
  const level=volume/100*(mode==='pays'?.72:.36);
  if(stop){clearInterval(mixer);lastTarget=-1;tracks.forEach(t=>{t.pause();t.volume=0});return}
- const key=sceneMix+'|'+level;
+ const temps=Ciel.snap();
+ const gains=tracks.map((_,i)=>i===sceneMix?level:0);
+ if(temps){
+  gains[pistesSon.length]=level*.56*temps.vent/100;
+  gains[pistesSon.length+1]=level*.72*temps.pluie/100
+ }
+ const key=gains.join(':')+'|'+sceneMix+'|'+level;
  if(key===lastTarget)return;lastTarget=key;clearInterval(mixer);
  const from=tracks.map(t=>t.volume),start=performance.now();
- const t=tracks[sceneMix];if(t?.paused)t.play().catch(()=>{if(lastTarget===key){lastTarget=-1;unlocked=false;hint('Cliquez sur la scène pour activer le son')}});
+ tracks.forEach((t,i)=>{if(gains[i]&&t.paused)t.play().catch(()=>{if(lastTarget===key){lastTarget=-1;unlocked=false;hint('Cliquez sur la scène pour activer le son')}})});
  mixer=setInterval(()=>{
   const f=Math.min(1,(performance.now()-start)/1650);
-  tracks.forEach((v,i)=>{v.volume=Math.hypot(from[i]*Math.cos(f*Math.PI/2),i===sceneMix?level*Math.sin(f*Math.PI/2):0);
-   if(f===1&&i!==sceneMix){v.pause();v.volume=0}});
+  tracks.forEach((v,i)=>{v.volume=Math.hypot(from[i]*Math.cos(f*Math.PI/2),gains[i]*Math.sin(f*Math.PI/2));
+   if(f===1&&!gains[i]){v.pause();v.volume=0}});
   if(f===1)clearInterval(mixer)
  },50)
 }
@@ -108,7 +114,7 @@ const patches={
  9:[[568,500,1186,608],[722,600,1086,666]]
 };
 function refraction(t,n,amount){
- const im=all('#pays img')[fg];if(!im.naturalWidth)return;
+ const im=Patine.source()||all('#pays img')[fg];if(!im.naturalWidth)return;
  const scale=im.naturalWidth/1280,sv=im.naturalHeight/720;
  for(const [a,b,c,d] of patches[n]){
   const mid=(c+a)*.5;
@@ -117,7 +123,7 @@ function refraction(t,n,amount){
    const w=(c-a)*Math.sqrt(f);if(w<2)continue;
    const shift=1.54*Math.sin(y*.19+t*1.61)+.66*Math.cos(y*.55+t*1.89);
    const v=.88*Math.cos(t*1.7+y*.34);
-   water.globalAlpha=.78*f*amount;
+   water.globalAlpha=.78*f*amount*Math.abs(1-2*Patine.jour());
    water.drawImage(im,(mid-w*.5+shift)*scale,(y+v)*sv,w*scale,2*sv,mid-w*.5,y,w,2)
   }
  }
@@ -125,7 +131,7 @@ function refraction(t,n,amount){
 function tick(ms){
  requestAnimationFrame(tick);
  if(ms-last<32)return;
- const dt=Math.min(.09,(ms-last)*.001);last=ms;Ciel.paint(dt);
+ const dt=Math.min(.09,(ms-last)*.001);last=ms;Patine.tick(dt);Ciel.paint(dt);
  const target=mode==='home'?0:mode==='cast'?'cast':mode==='pays'?scene:'pause';
  if(still||!$('#noir').hidden||target===2||target==='pause'||$('#atlas').open){
   if(!blank){water.clearRect(0,0,1280,720);ctx.clearRect(0,0,1280,720);parallax(0,0);blank=true}return
@@ -136,10 +142,12 @@ function tick(ms){
  const t=elapsed;
  water.clearRect(0,0,1280,720);
  if(mode==='pays'&&patches[scene])refraction(t,scene,Math.min(1,(elapsed-switched)*.95));
+ if(mode==='pays'&&elapsed-switched>.9)Patine.souffle(water,t,scene,Ciel.vent(),Math.min(1,elapsed-switched-.9));
  x+=(dx-x)*.12;y+=(dy-y)*.12;
  ctx.clearRect(0,0,1280,720);fx.style.opacity=Math.min(1,(elapsed-switched)*1.4);
- if(target==='cast'){parallax(x+.16*Math.sin(.53*t),y+.24*Math.cos(.64*t));drift(t,true)}
- else if(target===0)sea(t);else if(target===1)port(t);else if(target===3)pool(t);else if(target>=4)animerLieu(target,t)
+ if(target==='cast'){parallax(x+.16*Math.sin(.53*t),y+.24*Math.cos(.64*t));Patine.signe(ctx,t,active);drift(t,true)}
+ else if(target===0)sea(t);else if(target===1)port(t);else if(target===3)pool(t);else if(target>=4)animerLieu(target,t);
+ if(mode==='pays')Patine.rare(ctx,t,target,elapsed-switched)
 }
 requestAnimationFrame(tick)
 
@@ -188,7 +196,7 @@ function animerLieu(n,t){
  case 7:
   foyer(t,482,477);ripples(t,1040,480,56,186,0);
   light(1050,190,126,'#ffeac5',.14+.04*Math.sin(t*.48));
-  for(let i=0;i<54;i++){
+  if(Patine.jour()<.33)for(let i=0;i<54;i++){
    const u=700+i*209%541,v=9+(i*137)%169;
    if(v>149||u<820&&v>93||u<1112&&u>982&&v>125)continue;
    light(u,v,1.15+i%3*.64,'#def1ff',.82*(.5+.5*Math.sin(i+t*(.59+i%4*.22)))**3)

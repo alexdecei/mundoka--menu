@@ -28,7 +28,7 @@ const pack=
 // Un seul itinéraire public ; les révélations ne sont pas incluses dans cet ordre.
 const libres=[0,1,4,5,6,7,8,2],prive=n=>!!pack.scenes[n]?.secret;
 const pistesSon=['rive','port','vasque','auberge','pres','passerelle','camp','crypte','veilleur'];
-const nomsSon=['Vent et ressac','Clapotis du quai','Ruisseau et insectes','Foyer et cordes','Herbes et cloches','Bois et vent','Braises et grillons','Gouttes et résonances','Souffle de la forêt'];
+const nomsSon=['Vent et ressac','Clapotis du quai','Ruisseau et insectes','Feu et bois qui craque','Herbes et cloches','Bois et vent','Braises et grillons','Gouttes et résonances','Souffle de la forêt'];
 const recits=[
  {nom:'La cloche',plans:[
   [5,'Avant de partir, Brann a compté ses bêtes.',5300],
