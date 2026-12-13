@@ -4,7 +4,7 @@
 <div id="tips"></div><div id="err" role="alert"></div>
 <div class="console"><div id="broadcast"><div id="live"><img alt=""><div><small>À l’écran</small><span></span></div></div>
 <div class="commands"><button id="prev">↶ &nbsp; Retour</button><button id="black">Faire le noir</button></div>
-<small id="ambiance"></small><div id="mix"><button id="son">Son</button><input id="gain" aria-label="Volume" type="range" min="0" max="100" value="52"><button id="motion">Mouvement</button></div>
+<button id="dire" hidden>Afficher la citation</button><small id="ambiance"></small><div id="mix"><button id="son">Son</button><input id="gain" aria-label="Volume" type="range" min="0" max="100" value="52"><button id="motion">Mouvement</button></div>
 <details id="weatherDesk" hidden><summary>Effets du décor</summary><div id="consoleCiel" class="effets"></div></details><div id="seq" class="commands" hidden><button id="pause">Pause</button><button id="next">Avancer</button><button id="skip">Passer l’intro</button></div>
 <div id="castPanel" hidden>
 <div id="roster"></div>
@@ -34,7 +34,7 @@
 <label>Citation<textarea id="citation" rows="2" maxlength="105"></textarea></label>
 <div class="ligne"><button id="importer">Changer le portrait</button><input id="photo" type="file" accept="image/jpeg,image/webp,image/png" hidden><button id="restore">Fiche d’origine</button></div>
 <div id="alerte" role="alert"></div>
-<div class="ligne"><select id="temps" aria-label="Durée du PNJ"><option value="5">Retour après 5 s</option><option value="8" selected>Retour après 8 s</option><option value="12">Retour après 12 s</option><option value="0">Retrait manuel</option></select><label class="fx"><input type="checkbox" id="bruit" checked> Bruitage</label></div>
-<div class="ligne sortieMJ"><button id="tester" title="Animation muette, ici seulement">Aperçu privé</button><button id="envoyer">Envoyer le PNJ</button></div>
+<div class="ligne"><select id="format" aria-label="Mise en scène"><option value="duo">Portrait puis citation</option><option value="portrait">Portrait seul</option><option value="citation">Citation seule</option></select><select id="temps" aria-label="Durée du PNJ"><option value="5">Retour après 5 s</option><option value="8" selected>Retour après 8 s</option><option value="12">Retour après 12 s</option><option value="0">Retrait manuel</option></select></div>
+<div class="ligne sortieMJ"><label class="fx"><input type="checkbox" id="bruit" checked> Bruitage</label><button id="tester" title="Animation muette, ici seulement">Aperçu privé</button><button id="envoyer">Envoyer le PNJ</button></div>
 </div></div></div>
-<script src="reference/data.js"></script><script src="production/ui/climat.js"></script><script src="production/ui/entree.js"></script><script src="production/ui/pupitre.js"></script></body></html>
+<script src="reference/data.js"></script><script src="production/ui/climat.js"></script><script src="production/ui/encre.js"></script><script src="production/ui/entree.js"></script><script src="production/ui/pupitre.js"></script></body></html>

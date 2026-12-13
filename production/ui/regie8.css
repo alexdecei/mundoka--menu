@@ -70,3 +70,8 @@ h3 em{font:14px J;letter-spacing:.13em;text-transform:uppercase;color:#dfc59c;ma
  #reg #live,.repere img{height:110px}
  #reg .duo.edit{margin:5px 0}#reg #galerie{margin-bottom:7px}
 }
+#reg #dire{border:1px solid #e2bc78;width:100%;margin-bottom:10px;color:#ffe1a8;background:#d9a25c16}
+#reg #format{width:62%}
+#reg #bruit:disabled{opacity:.42}
+#reg .sortieMJ{flex-wrap:wrap}
+#reg .sortieMJ #envoyer{min-width:max-content}

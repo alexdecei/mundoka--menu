@@ -1,11 +1,25 @@
-MundoKaï — La part des fées • version 8
+MundoKaï — La part des fées • version 9
 =======================================
 Extraire tout le ZIP, puis ouvrir index.html. Aucun logiciel à installer.
 Ne pas ouvrir PUPITRE.html tout seul : il a besoin de la fenêtre du jeu.
-Une seule fenêtre suffit. La version autonome MundoKai-V8.html est équivalente.
+Une seule fenêtre suffit. La version autonome MundoKai-V9.html est équivalente.
 
 Entrées de PNJ
 ----------------------
+Sans régie : Entrées de PNJ à l’accueil, ou touche P. En survolant un
+paysage, le raccourci PNJ apparaît à côté des effets. Choisir le format
+puis cliquer sur un portrait, utiliser les flèches et Entrée ou taper 1 à 4.
+Ce menu est public et ne reprend pas les brouillons de la régie.
+
+Portrait puis citation : apparition de la réplique après 1,36 s.
+Portrait seul : maintien du portrait jusqu’au retrait sur l’écran normal.
+C affiche ou masque la citation sans rejouer le choc ni déplacer le nom.
+Citation seule : la phrase vient se poser directement sur le décor, sans
+son d’entrée ni portrait. Les deux modes automatiques durent 8 s.
+Échap retire le PNJ. Depuis la régie, choisir librement la durée du plan.
+Le bouton Afficher/Masquer la citation agit sur le PNJ à l’écran, même
+quand on prépare déjà la rencontre suivante.
+
 Régie MJ sur l’accueil, ou R sur la fenêtre du jeu. Bureau étendu conseillé.
 Le côté gauche montre le direct puis les réglages de la prochaine scène.
 Choisir le décor, ses effets et sa lumière ne modifie pas la projection.
@@ -114,5 +128,5 @@ Les nouveaux sons sont des créations synthétiques stéréo, pas des prises
 de son naturalistes. Le générateur dans atelier/ est facultatif et nécessite
 NumPy, SciPy et FFmpeg ; ne le lancer que pour régénérer les huit fichiers.
 Pour refaire le fichier autonome depuis le ZIP extrait, exécuter :
-python assembler.py MundoKai-V8.html
+python assembler.py MundoKai-V9.html
 Aucune de ces étapes n’est nécessaire pour jouer.

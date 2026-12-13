@@ -15,37 +15,102 @@
 [data-portrait=photo] .frPortrait{height:106%;width:61%;right:-2%;top:0;object-fit:cover;object-position:center 25%;mask-image:linear-gradient(100deg,transparent 7%,#000 29% 92%,transparent)}
 .frBord{background:linear-gradient(0deg,#020806ca,transparent 24%),radial-gradient(ellipse at 63% 45%,transparent 43%,#06090a40 82%,#05090999)}
 .frPoudre i{position:absolute;width:var(--taille);height:calc(var(--taille)*1.8);background:#ffde8e;box-shadow:0 0 .47cqw #ff9a26;rotate:46deg;opacity:.72}
-.frTexte{position:absolute;top:50%;left:6.25%;width:52%;transform:translateY(-46%) rotate(-3deg);transform-origin:left center;text-shadow:.1cqw .16cqw .7cqw #08080695}
+.frTexte{position:absolute;bottom:40%;left:6.25%;width:48%;transform:translateY(0) rotate(-3deg);transform-origin:left center;text-shadow:.1cqw .16cqw .7cqw #08080695}
 .frRole{font:500 1.49cqw/1.26 J;text-transform:uppercase;letter-spacing:.21em;color:#ffda90;overflow-wrap:anywhere;max-width:90%;padding-left:.54cqw}
 .frNom{font:700 10cqw/.91 CG;letter-spacing:-.049em;color:#fff2cf;text-wrap:balance;overflow-wrap:anywhere;max-width:100%;margin:.56cqw 0 1.22cqw -.1cqw;text-shadow:0 .24cqw .2cqw #0b0a09b3,0 .6cqw 1.1cqw #08090894}
 .frFilet{height:.26cqw;width:74%;margin:.9cqw 0 1.88cqw .68cqw;background:linear-gradient(90deg,#e59d48,#ffdb8b 24%,#f3c3758a 64%,transparent);position:relative;transform-origin:left}
 .frFilet i{position:absolute;left:0;top:50%;width:1.04cqw;height:1.04cqw;background:#ffe2a1;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 .22cqw #171910,0 0 0 .31cqw #deb578}
-.frDit{max-width:83%;font:italic 3cqw/1.1 CG;color:#fff6e2;overflow-wrap:anywhere;text-wrap:balance;padding-left:.57cqw}
+.frDit{position:relative;font:italic 3cqw/1.1 CG;color:#fff6e2;overflow-wrap:anywhere;text-wrap:balance;padding:0}
 .frFlash{background:radial-gradient(ellipse at 68% 32%,#fff7dd 0%,#fce5b685 45%,transparent 90%);opacity:0}
-.frise.joue .frMonde{animation:impactArt .29s .395s ease-out both}
-.frise.joue .frDecor{animation:fondArt 1.35s cubic-bezier(.12,.77,.13,1) both}
-.frise.joue .frOrbite{animation:anneauArt 1.12s .08s cubic-bezier(.16,.88,.25,1) both}
-.frise.joue .frPortrait{animation:percute .97s cubic-bezier(.14,.79,.22,1) both}
-.frise.joue .frPoudre i{animation:poussee 1.47s calc(.28s + var(--delai)) cubic-bezier(.11,.79,.2,1) both}
-.frise.joue .frFlash{animation:photoArt .25s .38s linear both}
-.frise.joue .frNom{animation:nomArt .61s .234s cubic-bezier(.14,.83,.16,1) both}
-.frise.joue .frFilet{animation:filetArt .54s .4s ease-out both}
-.frise.joue .frRole,.frise.joue .frDit{animation:ditArt .49s .53s ease-out both}
-.frise.joue .frDit{animation-delay:.69s}
-.frise.sortie{animation:sortieArt .39s ease-in both}
-.frise.suspendue,.frise.suspendue *{animation-play-state:paused!important}
-@keyframes impactArt{0%,100%{transform:none}18%{transform:translate(-.48%,.68%) scale(1.026)}42%{transform:translate(.24%,-.53%) scale(1.019)}68%{transform:translate(-.14%,.12%) scale(1.008)}}
-@keyframes fondArt{from{transform:translateX(-9%) scale(1.29);filter:brightness(.44)}to{transform:scale(1.035)}}
-@keyframes anneauArt{from{opacity:0;transform:rotate(46deg) scale(.52)}to{transform:none}}
-@keyframes percute{0%{transform:translateX(96%) scale(1.39) rotate(6deg);opacity:0}38%{transform:translateX(-1.6%) scale(1.034) rotate(-.6deg);opacity:1}41%{filter:grayscale(.9) contrast(1.22) brightness(1.16)}64%{filter:grayscale(.15) contrast(1.09)}100%{transform:none}}
-@keyframes photoArt{0%,100%{opacity:0}12%{opacity:.39}38%{opacity:.16}}
-@keyframes poussee{from{opacity:0;translate:var(--vent) 4cqw}25%{opacity:.89}to{opacity:.57;translate:0 0}}
-@keyframes nomArt{0%{opacity:0;transform:translateX(-53%) scale(1.24)}32%{opacity:1;transform:translateX(2.5%) scale(1.04)}100%{transform:none}}
-@keyframes filetArt{from{scale:0 1}to{scale:1}}
-@keyframes ditArt{from{opacity:0;translate:-2cqw .25cqw}to{opacity:1;translate:0 0}}
-@keyframes sortieArt{to{opacity:0;transform:scale(1.025)}}
 #regieMJ{position:absolute;right:4%;bottom:6%;z-index:5;display:flex;align-items:center;gap:.77cqw;font:1.27cqw J;color:#fff0d3;text-shadow:0 1px 5px #000;background:#071610ab;border:1px solid #cca36677;padding:.57cqw 1.1cqw;letter-spacing:.045em}
 #regieMJ kbd{font:1.05cqw J;border:1px solid #e8ca93aa;min-width:1.61cqw;line-height:1.53cqw;color:#ffda92}
 #regieMJ:hover{border-color:#ffdc94;background:#122521}
 .frise:not([data-portrait=photo]) .frPortrait{mask-image:linear-gradient(90deg,transparent 4%,#000 15%)}
 .frise[data-portrait=lior] .frPortrait{mask-image:linear-gradient(90deg,transparent 8%,#000 18%)}
+/* L'image-titre s'arrête sur le temps fort, puis dérive encore de 4 cqw. */
+.frEncre,.frOr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.frEncre{opacity:.94}
+.frOr{opacity:.89}
+.frVoix{position:absolute;left:1.6%;top:61%;width:50%;min-height:11cqw;display:grid;align-items:center;padding:1.35cqw 4cqw 1.35cqw 5.2cqw;isolation:isolate;transform-origin:12% 50%;rotate:-1.6deg;pointer-events:none}
+.frBrosse{position:absolute;inset:-10% 0;width:100%;height:120%;opacity:.88;z-index:-1}
+.frDit{color:#fff3d4;text-shadow:0 .14cqw .15cqw #071009}
+.frDit:before{content:'';position:absolute;left:-1.6cqw;top:11%;height:80%;width:.15cqw;background:linear-gradient(transparent,#f7c879 23% 74%,transparent)}
+.frise[data-format=citation] .frMonde{display:none}
+#entree[data-format=citation]{background:linear-gradient(transparent 48%,#01090980)}
+#viseur[data-format=citation] .frMonde{display:block}
+#viseur[data-format=citation] .frMonde>*:not(.frDecor):not(.frOmbre){display:none}
+.frise[data-format=citation] .frVoix{left:10%;width:80%;top:auto;bottom:7%;rotate:-.8deg;text-align:center;padding:2cqw 8cqw;min-height:13cqw}
+.frise[data-format=citation] .frDit{font-size:3.26cqw!important}
+.frise[data-format=citation] .frDit:before{display:none}
+.frise.joue .frMonde{animation:impactArt .37s .395s ease-out both}
+.frise.joue .frDecor{animation:fondArt 2.58s both}
+.frise.joue .frOrbite{animation:anneauArt 2.28s cubic-bezier(.12,.77,.13,1) both}
+.frise.joue .frPortrait{animation:percute 2.5s both,apparition .17s ease-out both}
+.frise.joue .frPoudre i{animation:poussee 1.65s calc(.39s + var(--delai)) cubic-bezier(.11,.79,.2,1) both}
+.frise.joue .frEncre{animation:jetArt .83s .385s cubic-bezier(.12,.83,.17,1) both}
+.frise.joue .frOr{animation:jetArt 1.65s .415s cubic-bezier(.09,.79,.2,1) both}
+.frise.joue .frFlash{animation:photoArt .25s .38s linear both}
+.frise.joue .frTexte{animation:nomArt 2.25s .15s both}
+.frise.joue .frFilet{animation:filetArt .54s .4s ease-out both}
+.frise.joue .frRole{animation:ditArt .49s .49s ease-out both}
+.frVoix.prononce{--quand:0s;animation:ditArt .48s var(--quand) cubic-bezier(.17,.79,.21,1) both}
+.frVoix.differe{--quand:1.36s}
+.frVoix.prononce .frBrosse{animation:filetArt .38s var(--quand) ease-out both;transform-origin:left center}
+.frVoix.prononce .frDit{animation:ditArt .42s calc(var(--quand) + .1s) ease-out both}
+.frise.sortie{animation:sortieArt .39s ease-in both}
+.frise.suspendue,.frise.suspendue *{animation-play-state:paused!important}
+@keyframes impactArt{0%,100%{transform:none}12%{transform:translate(-.78%,.67%) scale(1.047)}34%{transform:translate(.54%,-.53%) scale(1.032)}56%{transform:translate(-.22%,.15%) scale(1.014)}}
+@keyframes fondArt{
+ 0%{transform:translateX(-11%) scale(1.32);filter:brightness(.46)}
+ 15.3%{transform:translateX(-3.6%) scale(1.135);filter:brightness(1.14);animation-timing-function:cubic-bezier(.11,.68,.18,1)}
+ 100%{transform:scale(1.035);filter:none}
+}
+@keyframes anneauArt{from{opacity:0;transform:rotate(65deg) scale(.47)}32%{opacity:1}to{transform:none}}
+@keyframes apparition{from{opacity:0}to{opacity:1}}
+@keyframes percute{
+ 0%{transform:translate(96%,8%) scale(1.18) rotate(6deg);animation-timing-function:cubic-bezier(.22,.04,.77,.71)}
+ 15.8%{transform:translate(6.6%,.6%) scale(1.092) rotate(-1.3deg);filter:grayscale(.86) contrast(1.22) brightness(1.22);animation-timing-function:cubic-bezier(.12,.48,.33,1)}
+ 23%{transform:translate(5.2%,.4%) scale(1.072) rotate(-.72deg);filter:grayscale(.06) contrast(1.05);animation-timing-function:cubic-bezier(.2,.52,.33,1)}
+ 100%{transform:none}
+}
+@keyframes jetArt{from{opacity:0;transform:scale(.8) rotate(3deg)}12%{opacity:1}to{transform:none}}
+@keyframes photoArt{0%,100%{opacity:0}12%{opacity:.38}38%{opacity:.14}}
+@keyframes poussee{from{opacity:0;translate:var(--vent) 4cqw}25%{opacity:.89}to{opacity:.57;translate:0 0}}
+@keyframes nomArt{
+ 0%{opacity:0;translate:-68% 4%;scale:1.17}
+ 10.89%{opacity:1;translate:-6% 0;scale:1.045;animation-timing-function:cubic-bezier(.14,.66,.23,1)}
+ 100%{translate:0 0;scale:1}
+}
+@keyframes filetArt{from{scale:0 1}to{scale:1}}
+@keyframes ditArt{from{opacity:0;translate:-2cqw .25cqw}to{opacity:1;translate:0 0}}
+@keyframes sortieArt{to{opacity:0}}
+#home .sigle{top:17.5%}
+#home nav{margin-top:3.2cqw;gap:.12cqw}
+#pays #pnjScene{font:1.36cqw J;color:#ffe9bb;position:absolute;right:13.6%;bottom:4.4%;border:1px solid #deb56a7d;background:#061511e6;z-index:5;opacity:0;transition:opacity .28s;padding:.65cqw 1.15cqw;pointer-events:none}
+#pays.actif #pnjScene,#pays #pnjScene:focus-visible,#pays #pnjScene:hover{opacity:1;pointer-events:auto}
+#invites{width:88cqw;max-width:92vw;color:#fff4d8;background:radial-gradient(ellipse at 38% -25%,#26443a,#0c201e 58%,#051211 99%);padding:1.8cqw 2.5cqw 1.3cqw;border:1px solid #e6c08487;box-shadow:0 1cqw 5cqw #0009,inset 0 0 0 .4cqw #071512,inset 0 0 0 calc(.4cqw + 1px) #f7d19736}
+#invites::backdrop{background:#010809ce}
+#titreInvites{display:flex;align-items:center;justify-content:center;gap:1.6cqw;font:3.34cqw/1 CG;margin:0 0 1.8cqw}
+#titreInvites:before,#titreInvites:after{content:'';height:1px;width:13cqw;background:linear-gradient(90deg,transparent,#e9c585a6)}
+#titreInvites:after{rotate:180deg}
+#invitesChoix{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw}
+#invitesChoix button{position:relative;overflow:hidden;padding:0;isolation:isolate;border:1px solid #e1bc7666;height:27cqw}
+#invitesChoix img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#invitesChoix .lieuPNJ{filter:brightness(.62) saturate(.83)}
+#invitesChoix .portraitPNJ{height:115%;top:3%;object-position:center top;transition:transform .49s cubic-bezier(.15,.55,.18,1)}
+#invitesChoix button:is(:hover,:focus-visible),#invites button:focus-visible{outline:.13cqw solid #ffdb93;outline-offset:.18cqw}
+body:not(.still) #invitesChoix button:is(:hover,:focus-visible) .portraitPNJ{transform:scale(1.055)}
+.legendePNJ{position:absolute;inset:auto 0 0;display:grid;justify-items:center;gap:.35cqw;background:linear-gradient(transparent,#030c0ded 63%);padding:6cqw 0 1.5cqw}
+.legendePNJ strong{font:700 2.84cqw/1 CG;color:#fff4d3}
+.legendePNJ small{font:1.16cqw J;color:#f5ce92;letter-spacing:.03em}
+.choixBas{display:flex;align-items:center;justify-content:space-between;margin:1.55cqw 0 1cqw;font:1.4cqw J}
+#formats{display:flex;gap:.58cqw}
+#formats button{border:1px solid #c9b89147;padding:.57cqw 1.07cqw;color:#d4ded0}
+#formats button[aria-pressed=true]{color:#ffe2ae;border-color:#e1c38f;background:#a67a3729}
+#indicePNJ{text-align:right;font:1.19cqw J;letter-spacing:.028em;color:#bbccc0}
+
+/* Éviter la superposition avec le texte du récit ou les commandes d'accueil. */
+#ecran:has(#entree[data-format=citation]:not([hidden])) :is(#home .sigle,#regieMJ,#pays #phrase,#pays button){visibility:hidden}
+#ecran:has(#entree[data-format=citation]:not([hidden])) :is(#parade,#compagnie,#cast){filter:brightness(.34) blur(.42cqw)}
+#viseur[data-format=citation] .frDecor{object-fit:cover}
+#viseur[data-format=citation] .frMonde:not(.decorActuel) .frDecor{opacity:0}

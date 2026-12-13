@@ -5,7 +5,7 @@
 <section id="home"><div class="sigle">
 <div class="emblem"><div class="sceau"><b></b><i></i><i></i><i></i><i></i></div></div>
 <h1>MundoKaï</h1><div class="sous">La part des fées</div>
-<nav><button id="new" class="selected">Nouvelle partie</button><button id="amb">Ambiances</button><button id="help">Commandes</button></nav>
+<nav><button id="new" class="selected">Nouvelle partie</button><button id="amb">Ambiances</button><button id="rencontres">Entrées de PNJ</button><button id="help">Commandes</button></nav>
 </div><button id="regieMJ" aria-label="Régie MJ">Régie MJ <kbd>R</kbd></button></section>
 <section id="cast" hidden>
 <div id="canopy" aria-hidden="true"></div>
@@ -29,16 +29,22 @@
 <button id="partir">Commencer</button></footer></section>
 <section id="parade" hidden><div class="art"><div id="visage"></div></div><div id="short"><span id="role"></span><h2 id="nom"></h2><p id="mot"></p><span id="joueur"></span></div></section>
 <section id="compagnie" hidden><h2>La compagnie</h2><div id="cortege"></div></section>
-<section id="pays" hidden><img alt=""><img alt=""><div id="aurore" aria-hidden="true"></div><canvas id="eau" width="1280" height="720" aria-hidden="true"></canvas><div id="lumieres" aria-hidden="true"><div class="matin"></div><div class="soir"></div><div class="nuit"></div></div><canvas id="ciel" aria-hidden="true"></canvas><button hidden id="montrerEffets">Effets · E</button><div id="phrase"></div></section>
+<section id="pays" hidden><img alt=""><img alt=""><div id="aurore" aria-hidden="true"></div><canvas id="eau" width="1280" height="720" aria-hidden="true"></canvas><div id="lumieres" aria-hidden="true"><div class="matin"></div><div class="soir"></div><div class="nuit"></div></div><canvas id="ciel" aria-hidden="true"></canvas><button id="pnjScene">PNJ · P</button><button hidden id="montrerEffets">Effets · E</button><div id="phrase"></div></section>
 <canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="invites" aria-labelledby="titreInvites">
+<div class="aidetitre" id="titreInvites">Entrées de PNJ</div>
+<div id="invitesChoix"></div>
+<div class="choixBas"><button id="finPNJ">‹ Retour</button><div id="formats" role="group" aria-label="Mise en scène"><button data-mode="duo" aria-pressed="true">Portrait puis citation</button><button data-mode="portrait" aria-pressed="false">Portrait seul</button><button data-mode="citation" aria-pressed="false">Citation seule</button></div></div>
+<div id="indicePNJ">C · Afficher ou masquer la citation &nbsp; — &nbsp; Retour après 8 s</div>
+</dialog>
 <dialog id="atlas"><div class="aidetitre">Ambiances</div><div id="lieux"></div><div class="contes"><span>Interludes</span><div id="recits"></div></div>
 <div class="options"><button id="retourA">Retour</button><button id="ouvrirEffets">Effets du décor</button><button id="son">Son activé</button><button id="anim">Mouvement activé</button></div></dialog>
 <dialog id="climat" aria-label="Effets du décor"><div class="cielTitre">Effets du décor<button id="finEffets" autofocus>Fermer ×</button></div><div class="effets" id="panneau"></div></dialog>
 <dialog id="aide"><div class="aidetitre">Commandes</div><dl>
 <dt>← →</dt><dd>Parcourir les portraits</dd><dt>A · V</dt><dd>Ambiances · Mouvement</dd>
 <dt>Entrée</dt><dd>Choisir ou libérer</dd><dt>Espace</dt><dd>Commencer ou mettre en pause</dd>
-<dt>R</dt><dd>Régie MJ · 5 : Chevalier</dd><dt>B</dt><dd>Faire le noir ou rétablir</dd>
+<dt>R · P</dt><dd>Régie MJ · Entrées de PNJ</dd><dt>5 · C</dt><dd>Chevalier · Citation</dd><dt>B</dt><dd>Faire le noir ou rétablir</dd>
 <dt>E · X</dt><dd>Effets du décor · Éclair</dd><dt>1 – 3</dt><dd>Large · Quai · Carte</dd><dt>F · M</dt><dd>Plein écran · Son</dd>
 <dt>Échap</dt><dd>Retirer le PNJ ou revenir</dd></dl><p id="pop" hidden>Autorisez les fenêtres surgissantes pour ouvrir la régie.</p><button id="fermer">Fermer</button></dialog>
 <div id="entree" class="frise" hidden></div><div id="noir" hidden></div></main>
-<script src="reference/data.js"></script><script src="v3/personnages.js"></script><script src="production/ui/fiches.js"></script><script src="production/ui/eclats.js"></script><script src="production/ui/entree.js"></script><script src="production/ui/jeu.js"></script><script src="production/ui/climat.js"></script><script src="production/ui/ciel.js"></script><script src="production/ui/patine.js"></script><script src="production/ui/projection.js"></script><script src="production/ui/ambiance.js"></script></body></html>
+<script src="reference/data.js"></script><script src="v3/personnages.js"></script><script src="production/ui/fiches.js"></script><script src="production/ui/eclats.js"></script><script src="production/ui/encre.js"></script><script src="production/ui/entree.js"></script><script src="production/ui/jeu.js"></script><script src="production/ui/climat.js"></script><script src="production/ui/ciel.js"></script><script src="production/ui/patine.js"></script><script src="production/ui/projection.js"></script><script src="production/ui/ambiance.js"></script></body></html>

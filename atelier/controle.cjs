@@ -33,6 +33,11 @@ assert.equal(E.galerie.length,4);
 E.galerie.forEach((fiche,index)=>{
  const p=E.valider({...fiche,index});
  assert(p);assert(fs.existsSync(E.portrait(p)));
+ assert.equal(p.format,'duo');
+ for(const format of ['duo','portrait','citation'])assert.equal(E.valider({...p,format}).format,format);
+ assert.equal(E.valider({...p,format:'citation',dit:'   '}),null);
+ assert.equal(E.valider({...p,format:'portrait',dit:''}).dit,'');
+ assert.equal(E.valider({...p,format:'inconnu'}).format,'duo');
  for(const boss of [true,false])assert(fs.existsSync(E.fond({...p,boss})));
  for(const id of pack.scenes.keys()){
   assert.equal(!!E.valider({...p,lieu:id}),libres.includes(id)&&id!==2);

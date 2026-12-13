@@ -45,9 +45,11 @@ Le visage avant le décor, le nom avant le métier, les actions avant le passé.
 3. Couper la météo, tester V puis M, faire le noir avec B et restaurer. Les commandes de la régie ne doivent pas apparaître sur l’écran public.
 4. Tester aussi le fichier assemblé. Comparer le résultat à la version précédente avant de modifier la palette ou les polices.
 
-## Entrées de PNJ · V8
+## Entrées de PNJ · V9
 
-Le contraste avec le calme du paysage fait le choc. Une seule impulsion : le fond glisse, le portrait arrive de droite, le nom arrive en contretemps de gauche. À 395 ms, impact stéréo, bref blanchiment chaud et petit recul du cadre. La citation n’apparaît qu’après le nom. Le plan se stabilise ensuite pour laisser parler la table. Pas de musique.
+Le contraste avec le calme du paysage fait le choc. Une seule impulsion : le fond glisse, le portrait arrive de droite, le nom arrive en contretemps de gauche. À 395 ms, impact stéréo, bref blanchiment chaud et petit recul du cadre. Le cadre se ressaisit tout de suite, mais le portrait et le titre continuent de glisser en sens opposés, de plus en plus lentement, pendant deux secondes. L’encre sombre et les gouttes d’or jaillissent à deux vitesses. Les éclaboussures sont peintes en mémoire dans production/ui/encre.js. Garder les yeux et le texte dégagés.
+
+La citation est un plan indépendant, pas une ligne du titre. Son fond brossé et sa typographie arrivent séparément. En mode automatique la voix entre à 1,36 s. En manuel, le meneur choisit son silence. Le mode citation seule laisse le décor animé et ne déclenche aucun impact. Le plan se stabilise ensuite pour laisser parler la table. Pas de musique.
 
 Quatre portraits détourés originaux, un fond commun vermillon, noir et or, sept biomes réemployés. Même cadre proportionnel en régie et en projection. La répétition reste silencieuse pour ne pas gâcher la surprise si les deux fenêtres partagent leur sortie audio. Le mode fixe retire aussi l’éclair. Le son reste indépendant.
 

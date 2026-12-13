@@ -14,7 +14,7 @@ let unlocked=false,lastTarget=-1,mixer=0;
 function mix(){
  const obscur=!$('#noir').hidden,stop=silent||obscur||!unlocked||volume===0;
  const sceneMix=mode==='pays'?pistesSon.indexOf(pack.scenes[scene]?.id):mode==='home'?0:2;
- const level=volume/100*(Projection.live() ? .55 : 1)*(mode==='pays'?.72:.36);
+ const level=volume/100*(Projection.live()&&Projection.live().format!=='citation' ? .55 : 1)*(mode==='pays'?.72:.36);
  if(stop){clearInterval(mixer);lastTarget=-1;tracks.forEach(t=>{t.pause();t.volume=0});return}
  const temps=Ciel.snap();
  const gains=tracks.map((_,i)=>i===sceneMix?level:0);
@@ -130,7 +130,7 @@ function refraction(t,n,amount){
 }
 function tick(ms){
  requestAnimationFrame(tick);
- if(ms-last<32||Projection.live()&&!$('#entree').classList.contains('sortie'))return;
+ if(ms-last<32||Projection.live()&&Projection.live().format!=='citation'&&!$('#entree').classList.contains('sortie'))return;
  const dt=Math.min(.09,(ms-last)*.001);last=ms;Patine.tick(dt);Ciel.paint(dt);
  const target=mode==='home'?0:mode==='cast'?'cast':mode==='pays'?scene:'pause';
  if(still||!$('#noir').hidden||target===2||target==='pause'||$('#atlas').open){

@@ -1,6 +1,6 @@
 # MundoKaï — La part des fées
 
-Écran d'ambiance pour une partie de jeu de rôle sur table. La V8 propose cinq personnages joueurs, quatre entrées de PNJ personnalisables, dix tableaux dont deux révélations, deux interludes et une régie séparée pour le meneur de jeu.
+Écran d'ambiance pour une partie de jeu de rôle sur table. La V9 propose cinq personnages joueurs, quatre entrées de PNJ personnalisables, dix tableaux dont deux révélations, deux interludes et une régie séparée pour le meneur de jeu.
 
 ![Le dernier feu, bivouac au bord du lac](pack/peintures/camp.webp)
 
@@ -15,6 +15,8 @@ Pour une partie sur TV, utiliser un bureau étendu. Ouvrir la régie avec **R** 
 | A | Galerie et interludes |
 | E | Effets du décor |
 | R | Ouvrir la régie MJ ou lui redonner le focus |
+| P | Entrées de PNJ, puis clic ou touche 1 à 4 |
+| C | Afficher ou masquer la réplique sans relancer le portrait |
 | 5 | Faire entrer le Chevalier |
 | F | Plein écran |
 | B | Noir et silence, puis retour |
@@ -24,7 +26,17 @@ Pour une partie sur TV, utiliser un bureau étendu. Ouvrir la régie avec **R** 
 
 [Guide complet](LISEZ-MOI.txt) · [Carnet du MJ — contient des révélations](CARNET-MJ.txt)
 
-## Une entrée en scène en 30 secondes
+## Entrées de PNJ sur l’écran de jeu
+
+Sur l’accueil, ouvrir **Entrées de PNJ**, ou presser **P** depuis un décor. Choisir le mode **avant** de sélectionner le personnage. Le portrait et la citation ont deux animations distinctes.
+
+- **Portrait puis citation** : la réplique apparaît 1,36 s après le départ. Retour au bout de 8 s.
+- **Portrait seul** : le nom et le portrait restent à l’écran. **C** affiche ou retire la citation, **Échap** met fin à l’entrée.
+- **Citation seule** : un trait d’encre porte les mots sur l’écran en cours pendant 8 s, sans portrait ni choc sonore.
+
+La galerie est visible par les joueurs et contient les quatre fiches d’origine. Pour préparer une surprise, modifier un personnage ou choisir une autre durée, utiliser la régie.
+
+## Une entrée en scène depuis la régie
 
 1. Sur l’accueil, cliquer sur **Régie MJ**. À gauche, choisir *À marée basse* et envoyer le décor.
 2. À droite, choisir *Alba*. Modifier le titre ou la réplique. Tester le fond **Boss** puis **Biome** avec **Aperçu privé** : cette répétition est muette, dans la régie uniquement.
@@ -50,7 +62,7 @@ Vent et pluie ont leurs propres couches sonores. Aucune musique. Avec deux à ci
 Pour produire une version autonome contenant tous les médias, exécuter à la racine avec Python 3 :
 
 ```sh
-python assembler.py MundoKai-V8.html
+python assembler.py MundoKai-V9.html
 ```
 
 Le fichier généré ne remplace pas les sources. Les scènes cachées dans la galerie restent accessibles à toute personne qui consulte les fichiers.

@@ -56,13 +56,15 @@ function refresh(){
  if(top.dataset.sig!==sig){top.dataset.sig=sig;let image=actor?portrait(actor):tile(Math.max(live,0));
  if(pnj){
   image=tile(Math.max(live,0));
-  if(!pnj.personnalise){image.src=Entree.portrait(Entree.galerie[pnj.index]);image.className='portraitLive'}
+  if(!pnj.personnalise&&pnj.format!=='citation'){image.src=Entree.portrait(Entree.galerie[pnj.index]);image.className='portraitLive'}
  }
  else if(mode==='compagnie'){image=document.createElement('div');image.className='ensembleMJ';party.forEach(i=>image.append(portrait(people[i])))}
  top.firstElementChild.replaceWith(image);top.firstElementChild.style.opacity=black?0:1}
  q('#live span').textContent=title;
  q('#live small').textContent=!black&&pnj?.suite?'Puis : '+entries[pnj.suite.id].label:'À l’écran';q('#black').textContent=black?'Rétablir':'Faire le noir';q('#black').setAttribute('aria-pressed',black);
- q('#prev').textContent=pnj?(pnj.suite?'Enchaîner':'Retirer le PNJ'):'↶ Retour';
+ q('#dire').hidden=!pnj?.peutCiter;
+ q('#dire').textContent=pnj?.visible?'Masquer la citation':'Afficher la citation';
+ q('#prev').textContent=pnj?(pnj.suite?'Enchaîner':pnj.format==='citation'?'Retirer la citation':'Retirer le PNJ'):'↶ Retour';
  q('#castPanel').hidden=!cast;q('#seq').hidden=!sequence;
  q('#skip').textContent=state.histoire>=0?'Passer':'Passer l’intro';
  q('#pause').textContent=state.paused?'Reprendre':'Pause';
@@ -104,6 +106,7 @@ q('#go').onclick=()=>{
  armed=false;send('take',pick,null,meteoPrete());q('#lier').checked=false
 };
 q('#startGame').onclick=()=>send('start');
+q('#dire').onclick=()=>send('citer');
 q('#prev').onclick=()=>send(state.pnj?'retirer':'back');q('#black').onclick=()=>send(state.black?'voir':'noir');
 q('#toHome').onclick=()=>send('title');
 q('#toCast').onclick=()=>send('cast');
@@ -112,10 +115,10 @@ q('form').onsubmit=e=>{e.preventDefault();send(state.party.includes(state.active
 q('#drop').onclick=()=>send('drop',state.active);
 
 // Les quatre fiches de travail ne quittent la régie qu'à l'envoi.
-const initial=index=>({...Entree.galerie[index],index,duree:8,son:true});
+const initial=index=>({...Entree.galerie[index],index,duree:8,son:true,format:'duo'});
 const drafts=Entree.galerie.map((_,i)=>initial(i)),viseur=Entree.creer(q('#viseur'));
 let index=0,photoTicket=0,testing=0,loading=false;
-const champs={identite:'nom',appel:'role',citation:'dit',temps:'duree',fond:'lieu',bruit:'son'};
+const champs={format:'format',identite:'nom',appel:'role',citation:'dit',temps:'duree',fond:'lieu',bruit:'son'};
 drafts.forEach((p,i)=>{
  const img=document.createElement('img');img.alt='';img.src=Entree.portrait(p);
  button('#galerie',p.nom,()=>fiche(i),img)
@@ -127,8 +130,12 @@ function canSend(){
 }
 function draw(){
  const p=drafts[index];++testing;
- viseur.lancer(true);viseur.poser(p);
- q('#fond').disabled=p.boss;
+ viseur.poser(p,state.mode==='pays'?state.scene:state.mode==='home'?0:-1);
+ viseur.lancer(true,true);
+ q('#fond').disabled=p.boss||p.format==='citation';
+ q('#boss').disabled=q('#biome').disabled=p.format==='citation';
+ q('#bruit').disabled=p.format==='citation';
+ q('#envoyer').textContent=p.format==='citation'?'Envoyer la citation':p.format==='portrait'?'Envoyer le portrait':'Envoyer le PNJ';
  q('#boss').setAttribute('aria-pressed',p.boss);
  q('#biome').setAttribute('aria-pressed',!p.boss);
  const b=q('#galerie').children[index];
@@ -170,7 +177,7 @@ q('#photo').onchange=async e=>{
 q('#restore').onclick=()=>{drafts[index]=initial(index);fiche(index)};
 q('#tester').onclick=async()=>{
  const ticket=++testing;
- try{await viseur.charger();if(testing===ticket)viseur.lancer(state.still)}
+ try{await viseur.charger();if(testing===ticket)viseur.lancer(state.still,true)}
  catch{if(testing===ticket)q('#alerte').textContent='Média indisponible.'}
 };
 q('#envoyer').onclick=()=>{
@@ -182,7 +189,10 @@ addEventListener('message',e=>{
  if(!linked||e.source!==opener||e.origin!==location.origin||e.data?.tag!==tag)return;
  epoch=Date.now();dead=false;
  if(state.mode!==e.data.mode||state.scene!==e.data.scene||state.black!==e.data.black||e.data.pnj?.nom!==state.pnj?.nom)armed=false;
- state=e.data;q('#etat').textContent='Régie reliée';q('#etat').className='ok';q('#tips').hidden=true;refresh()
+ const decorChange=state.scene!==e.data.scene||state.mode!==e.data.mode;
+ state=e.data;
+ if(decorChange&&drafts[index].format==='citation')draw();
+ q('#etat').textContent='Régie reliée';q('#etat').className='ok';q('#tips').hidden=true;refresh()
 });
 fiche(0);prepare();offline();
 if(linked){q('#etat').textContent='Connexion';send('hello');setInterval(()=>{if(!opener||opener.closed){offline();return}if(Date.now()-epoch>8000)offline();send('hello')},2300)}
