@@ -1,0 +1,51 @@
+/* Cadre identique à 16:9 sur la TV et dans le viseur MJ. */
+.frise{container-type:size;aspect-ratio:16/9;position:relative;overflow:hidden;background:#070e0e;isolation:isolate;color:#fff4d8;text-align:left}
+.frise[hidden],.frise [hidden]{display:none!important}
+#entree{position:absolute;inset:0;z-index:7;cursor:none}
+.frMonde,.frDecor,.frOmbre,.frBord,.frPoudre,.frFlash{position:absolute;inset:0;pointer-events:none}
+.frMonde{background:#091616;overflow:hidden;isolation:isolate}
+.frDecor{width:100%;height:100%;object-fit:cover;transform:scale(1.035)}
+.frOmbre{background:linear-gradient(90deg,#030d0ff2,#031211cd 28%,#06131670 53%,transparent 69%),linear-gradient(0deg,#020908b5,transparent 58%)}
+[data-style=boss] .frOmbre{background:linear-gradient(90deg,#070e0fc4 0%,#080d0e75 35%,transparent 64%)}
+.frOrbite{position:absolute;left:48%;top:1%;width:51cqw;height:51cqw;border-radius:50%;border:1px solid #ffdc9099;box-shadow:0 0 0 .45cqw #f7ce810e,0 0 0 .52cqw #ffdb8d7a,0 0 0 2cqw #ffc46108;background:radial-gradient(circle,#ebaf5659,transparent 72%)}
+.frOrbite:after{content:'';position:absolute;inset:-1.6cqw;border-radius:50%;background:repeating-conic-gradient(#ffeabe9e 0deg .28deg,transparent .28deg 4deg);mask-image:radial-gradient(closest-side,transparent 95%,black 95.5%)}
+.frOrbite i{position:absolute;top:50%;left:50%;width:1cqw;height:1cqw;transform:translate(-50%,-50%) rotate(var(--angle,15deg)) translateX(-25.5cqw) rotate(45deg);background:#ffd687;box-shadow:0 0 .9cqw #e3b257}
+.frOrbite i:nth-child(2){--angle:105deg}.frOrbite i:nth-child(3){--angle:195deg}.frOrbite i:last-child{--angle:285deg}
+.frPortrait{position:absolute;height:118%;width:61%;top:1%;right:-4%;object-fit:contain;object-position:center top;transform-origin:49% 35%;filter:drop-shadow(-.9cqw .22cqw .7cqw #02080875)}
+[data-portrait=photo] .frPortrait{height:106%;width:61%;right:-2%;top:0;object-fit:cover;object-position:center 25%;mask-image:linear-gradient(100deg,transparent 7%,#000 29% 92%,transparent)}
+.frBord{background:linear-gradient(0deg,#020806ca,transparent 24%),radial-gradient(ellipse at 63% 45%,transparent 43%,#06090a40 82%,#05090999)}
+.frPoudre i{position:absolute;width:var(--taille);height:calc(var(--taille)*1.8);background:#ffde8e;box-shadow:0 0 .47cqw #ff9a26;rotate:46deg;opacity:.72}
+.frTexte{position:absolute;top:50%;left:6.25%;width:52%;transform:translateY(-46%) rotate(-3deg);transform-origin:left center;text-shadow:.1cqw .16cqw .7cqw #08080695}
+.frRole{font:500 1.49cqw/1.26 J;text-transform:uppercase;letter-spacing:.21em;color:#ffda90;overflow-wrap:anywhere;max-width:90%;padding-left:.54cqw}
+.frNom{font:700 10cqw/.91 CG;letter-spacing:-.049em;color:#fff2cf;text-wrap:balance;overflow-wrap:anywhere;max-width:100%;margin:.56cqw 0 1.22cqw -.1cqw;text-shadow:0 .24cqw .2cqw #0b0a09b3,0 .6cqw 1.1cqw #08090894}
+.frFilet{height:.26cqw;width:74%;margin:.9cqw 0 1.88cqw .68cqw;background:linear-gradient(90deg,#e59d48,#ffdb8b 24%,#f3c3758a 64%,transparent);position:relative;transform-origin:left}
+.frFilet i{position:absolute;left:0;top:50%;width:1.04cqw;height:1.04cqw;background:#ffe2a1;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 .22cqw #171910,0 0 0 .31cqw #deb578}
+.frDit{max-width:83%;font:italic 3cqw/1.1 CG;color:#fff6e2;overflow-wrap:anywhere;text-wrap:balance;padding-left:.57cqw}
+.frFlash{background:radial-gradient(ellipse at 68% 32%,#fff7dd 0%,#fce5b685 45%,transparent 90%);opacity:0}
+.frise.joue .frMonde{animation:impactArt .29s .395s ease-out both}
+.frise.joue .frDecor{animation:fondArt 1.35s cubic-bezier(.12,.77,.13,1) both}
+.frise.joue .frOrbite{animation:anneauArt 1.12s .08s cubic-bezier(.16,.88,.25,1) both}
+.frise.joue .frPortrait{animation:percute .97s cubic-bezier(.14,.79,.22,1) both}
+.frise.joue .frPoudre i{animation:poussee 1.47s calc(.28s + var(--delai)) cubic-bezier(.11,.79,.2,1) both}
+.frise.joue .frFlash{animation:photoArt .25s .38s linear both}
+.frise.joue .frNom{animation:nomArt .61s .234s cubic-bezier(.14,.83,.16,1) both}
+.frise.joue .frFilet{animation:filetArt .54s .4s ease-out both}
+.frise.joue .frRole,.frise.joue .frDit{animation:ditArt .49s .53s ease-out both}
+.frise.joue .frDit{animation-delay:.69s}
+.frise.sortie{animation:sortieArt .39s ease-in both}
+.frise.suspendue,.frise.suspendue *{animation-play-state:paused!important}
+@keyframes impactArt{0%,100%{transform:none}18%{transform:translate(-.48%,.68%) scale(1.026)}42%{transform:translate(.24%,-.53%) scale(1.019)}68%{transform:translate(-.14%,.12%) scale(1.008)}}
+@keyframes fondArt{from{transform:translateX(-9%) scale(1.29);filter:brightness(.44)}to{transform:scale(1.035)}}
+@keyframes anneauArt{from{opacity:0;transform:rotate(46deg) scale(.52)}to{transform:none}}
+@keyframes percute{0%{transform:translateX(96%) scale(1.39) rotate(6deg);opacity:0}38%{transform:translateX(-1.6%) scale(1.034) rotate(-.6deg);opacity:1}41%{filter:grayscale(.9) contrast(1.22) brightness(1.16)}64%{filter:grayscale(.15) contrast(1.09)}100%{transform:none}}
+@keyframes photoArt{0%,100%{opacity:0}12%{opacity:.39}38%{opacity:.16}}
+@keyframes poussee{from{opacity:0;translate:var(--vent) 4cqw}25%{opacity:.89}to{opacity:.57;translate:0 0}}
+@keyframes nomArt{0%{opacity:0;transform:translateX(-53%) scale(1.24)}32%{opacity:1;transform:translateX(2.5%) scale(1.04)}100%{transform:none}}
+@keyframes filetArt{from{scale:0 1}to{scale:1}}
+@keyframes ditArt{from{opacity:0;translate:-2cqw .25cqw}to{opacity:1;translate:0 0}}
+@keyframes sortieArt{to{opacity:0;transform:scale(1.025)}}
+#regieMJ{position:absolute;right:4%;bottom:6%;z-index:5;display:flex;align-items:center;gap:.77cqw;font:1.27cqw J;color:#fff0d3;text-shadow:0 1px 5px #000;background:#071610ab;border:1px solid #cca36677;padding:.57cqw 1.1cqw;letter-spacing:.045em}
+#regieMJ kbd{font:1.05cqw J;border:1px solid #e8ca93aa;min-width:1.61cqw;line-height:1.53cqw;color:#ffda92}
+#regieMJ:hover{border-color:#ffdc94;background:#122521}
+.frise:not([data-portrait=photo]) .frPortrait{mask-image:linear-gradient(90deg,transparent 4%,#000 15%)}
+.frise[data-portrait=lior] .frPortrait{mask-image:linear-gradient(90deg,transparent 8%,#000 18%)}

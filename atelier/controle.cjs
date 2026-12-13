@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const vm=require('node:vm'),os=require('node:os'),cp=require('node:child_process');
 process.chdir(path.join(__dirname,'..'));
 const lire=p=>fs.readFileSync(p,'utf8');
-const env=vm.runInNewContext(['reference/data.js','production/ui/climat.js','production/ui/fiches.js'].map(lire).join('\n')+';({pack,Climat,libres,prive,pistesSon,recits,fiches})');
+const env=vm.runInNewContext(['reference/data.js','production/ui/climat.js','production/ui/fiches.js','production/ui/entree.js'].map(lire).join('\n')+';({Entree,pack,Climat,libres,prive,pistesSon,recits,fiches})');
 const {pack,Climat:C,libres,prive,pistesSon,recits,fiches}=env;
 assert.equal(new Set(libres).size,libres.length);
 assert.equal(pack.people.length,5);assert.equal(C.pistes.length,10);
@@ -28,11 +28,30 @@ for(const html of ['index.html','PUPITRE.html']){
  const scripts=Array.from(lire(html).matchAll(/<script src="([^"]+)"/g),x=>lire(x[1]));
  new vm.Script(scripts.join('\n;\n'));
 }
+const E=env.Entree;
+assert.equal(E.galerie.length,4);
+E.galerie.forEach((fiche,index)=>{
+ const p=E.valider({...fiche,index});
+ assert(p);assert(fs.existsSync(E.portrait(p)));
+ for(const boss of [true,false])assert(fs.existsSync(E.fond({...p,boss})));
+ for(const id of pack.scenes.keys()){
+  assert.equal(!!E.valider({...p,lieu:id}),libres.includes(id)&&id!==2);
+  assert.equal(!!E.valider({...p,suite:{id}}).suite,libres.includes(id))
+ }
+ assert.equal(E.valider({...p,photo:'https://example.invalid/photo.png'}),null);
+ assert.equal(E.valider({...p,nom:'  '}),null);
+ assert.equal(E.valider({...p,nom:'a'.repeat(65)}).nom.length,32);
+ assert.equal(E.valider({...p,duree:0}).duree,0);
+ assert.equal(E.valider({...p,duree:-1}).duree,8)
+});
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mundo-'));
 try{
  const file=path.join(tmp,'portable.html');
  cp.execFileSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),['assembler.py',file]);
  const html=lire(file);assert(!html.includes('<script src='));assert(!html.includes('<link rel="stylesheet"'));
+ assert(html.includes('controller=deskWindow(nonce);'));
+ assert(!html.includes("window.open('PUPITRE.html"));
+ assert(html.includes('class="frise"'));assert(html.includes('pack/son/entree.wav'));
  const medias=new Set();
  for(const [,name,body] of html.matchAll(/files\["([^"]+)"\]=\["data:[^"]+",([\s\S]*?)\]\.join/g)){
   const value=JSON.parse('['+body+']').join('');

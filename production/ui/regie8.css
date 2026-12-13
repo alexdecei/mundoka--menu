@@ -1,0 +1,72 @@
+html{color-scheme:dark}
+body{overflow:auto}
+#reg{max-width:1080px;padding:12px 24px 24px;background:linear-gradient(150deg,#112a26,#071614 62%)}
+.top{border-bottom:1px solid #dfb77950;padding-bottom:9px}
+.top h3{font-weight:bold;font-size:32px}
+h3 em{font:14px J;letter-spacing:.13em;text-transform:uppercase;color:#dfc59c;margin-left:10px}
+#reg .console{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.15fr);gap:24px}
+#coulisses{border-left:1px solid #dfb77942;padding-left:24px}
+#reg h4{font:bold 27px/1.1 CG;margin:0 0 11px;color:#ffe8bc}
+#reg label,#reg small{font-size:12px;letter-spacing:.095em}
+#reg button{min-height:37px;cursor:pointer}
+#reg button:disabled{opacity:.52;cursor:default}
+#reg button:not(:disabled):hover{filter:brightness(1.16);color:white}
+#reg #live{height:143px;border-radius:2px;margin-bottom:8px}
+#reg #live span{font-weight:bold}
+#reg #live img.portraitLive{object-position:center 21%;background:#213b35}
+#reg .commands{margin:0 0 10px}
+#reg #mix{margin-bottom:5px;justify-content:space-between}
+#reg details{border-block:1px solid #ffffff24;margin:6px 0 10px}
+#reg summary{cursor:pointer;color:#f6d79e;padding:9px 0;font:16px J}
+#reg #go,#reg #envoyer,#reg #startGame{background:#ffdfaa;color:#122119;font:18px J;min-height:44px!important;width:100%;margin-top:11px}
+#reg #envoyer{margin:0}
+#reg #startGame{margin:7px 0 12px}
+#reg #go:hover,#reg #envoyer:hover,#reg #startGame:hover{color:#0a2018}
+#reg #scenes{margin-top:19px}
+.repere{position:relative;margin:0 0 8px}
+.repere img{display:block;width:100%;height:146px;object-fit:cover}
+#reg .repere select{position:absolute;bottom:0;left:0;background:#051712d9;color:#fff4db;font-size:17px}
+#reg .duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#reg .edit{grid-template-columns:.73fr 1.27fr;margin:11px 0 9px}
+#reg .duo>*{min-width:0}
+#reg select,#reg #coulisses input:not([type=checkbox]),#reg textarea{display:block;width:100%;border:1px solid #647c6e;color:#fff4db;background:#091915;font:16px/1.2 J;padding:7px 8px;border-radius:2px;margin-top:3px}
+#reg select{margin:0;min-width:0;cursor:pointer}
+#reg label select{margin-top:3px}
+#reg textarea{resize:vertical;min-height:55px}
+#reg .ligne{display:flex;align-items:center;gap:10px;margin-top:10px;justify-content:space-between}
+#reg .ligne button{border:1px solid #6d8070;padding:4px 11px;white-space:nowrap;min-width:0}
+#reg #style{display:flex}
+#reg #style button[aria-pressed=true]{color:#ffda8b;background:#56371866;border-color:#ffc469}
+#reg #fond:disabled{opacity:.45}
+#reg #galerie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:11px}
+#reg #galerie button{position:relative;overflow:hidden;height:76px;background:linear-gradient(110deg,#213c39,#112421)}
+#reg #galerie img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+#reg #galerie span{display:block;position:absolute;inset:auto 0 0;padding:15px 3px 4px;background:linear-gradient(transparent,#030b09ee 68%);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px}
+#reg #galerie button[aria-pressed=true]{outline:2px solid #ffc982;outline-offset:1px;color:#ffe0a9}
+#reg #viseur{width:100%}
+#reg label.fx{display:flex;align-items:center;gap:4px;color:#f8dfbf;font:16px J;letter-spacing:0;text-transform:none}
+#reg #bruit{accent-color:#fed18a;width:18px;height:18px}
+#reg #temps{width:56%}
+#reg #restore{border-color:transparent;color:#cacdbb;font-size:15px}
+#reg #tester{min-height:44px;color:#ffe7bd}
+#reg #alerte,#tips,#err{color:#ffc096;font:15px J}
+#reg #tips:empty{display:none}
+@media(max-width:780px){
+ #reg{padding:10px 12px 22px}
+ #reg .console{grid-template-columns:1fr}
+ #coulisses{padding:16px 0 0;border:0;border-top:1px solid #dfb77942}
+ .top h3{font-size:24px}h3 em{display:none}
+ #reg .ligne button{padding-inline:7px;font-size:15px}
+}
+#reg #lier{width:17px;height:17px;accent-color:#fed18a;margin:0 6px 0 0}
+#reg #suite{margin-top:12px;cursor:pointer}
+#reg #tester{flex-shrink:0}
+#reg #envoyer{flex:1}
+#reg #galerie img{object-position:center 9%}
+@media(min-width:781px) and (max-height:820px){
+ #reg{padding-block:8px}#reg .top{padding-bottom:4px;margin-bottom:8px}
+ #reg .ligne{margin-top:7px}#reg #galerie button{height:60px}
+ #reg h4{font-size:23px;margin-bottom:6px}
+ #reg #live,.repere img{height:110px}
+ #reg .duo.edit{margin:5px 0}#reg #galerie{margin-bottom:7px}
+}

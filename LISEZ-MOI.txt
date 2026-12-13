@@ -1,15 +1,42 @@
-MundoKaï — La part des fées • version 7
+MundoKaï — La part des fées • version 8
 =======================================
 Extraire tout le ZIP, puis ouvrir index.html. Aucun logiciel à installer.
 Ne pas ouvrir PUPITRE.html tout seul : il a besoin de la fenêtre du jeu.
-Une seule fenêtre suffit. La version autonome MundoKai-V7.html est équivalente.
+Une seule fenêtre suffit. La version autonome MundoKai-V8.html est équivalente.
+
+Entrées de PNJ
+----------------------
+Régie MJ sur l’accueil, ou R sur la fenêtre du jeu. Bureau étendu conseillé.
+Le côté gauche montre le direct puis les réglages de la prochaine scène.
+Choisir le décor, ses effets et sa lumière ne modifie pas la projection.
+En revanche, « Effets en direct » et « Interludes en direct » sont immédiats.
+
+À droite, quatre fiches indépendantes : Alba, le Chevalier, Nème, Lior.
+Nom obligatoire, titre et citation facultatifs. Changer le portrait accepte
+JPEG, PNG ou WebP, 8 Mio et 25 mégapixels maximum. Placer le visage au centre
+du tiers supérieur. Fiche d’origine annule les modifications de ce seul PNJ.
+Les fiches ne sont pas sauvegardées après fermeture de la régie.
+
+Boss : encre vermillon et feuille d’or. Biome : une des sept peintures
+publiques, sans la carte. Aperçu privé rejoue le mouvement sans bruitage.
+Envoyer le PNJ fait partir le portrait, la réplique et, si la case Bruitage
+est cochée et la TV non muette, le souffle, le choc et le déclic.
+5 au clavier du jeu lance le Chevalier d’origine, même sans régie.
+
+Après 5, 8 ou 12 secondes, le décor revient et le récit reprend. Retrait
+manuel garde la fiche autant que nécessaire. Retirer le PNJ, clic sur la TV,
+Entrée ou Espace terminent la rencontre. B masque et suspend, B rétablit.
+Si « Afficher ce décor après le PNJ » est coché, le prochain envoi emporte
+aussi le décor préparé. Il remplace le récit au lieu de le reprendre.
+La case se décoche après envoi ou changement du lieu. Un décor secret ne
+peut pas être enchaîné. Échap sur la TV annule la suite de l’entrée en cours.
 
 Les tableaux
 ----------------------
 A : huit vignettes publiques, dont la carte. Flèches et Entrée ou clic.
 Chaque image reste en place sans limite de temps. Clic ou flèche sur le
 décor : passer à un autre lieu. Aucun secret dans la rotation publique.
-R : choisir un tableau dans la régie puis Montrer. Les scènes marquées MJ
+R : choisir un tableau dans la régie puis Envoyer le décor. Les secrets
 (La clairière et Le Veilleur) demandent une confirmation supplémentaire
 sous 4,5 s. Préparer une vignette ne change pas la projection.
 Le Veilleur ne se lance que depuis la régie. Ouvrir R avant de projeter
@@ -39,7 +66,7 @@ conservés par lieu jusqu’à la fermeture ou l’actualisation de la page.
 En séance
 ---------
 A : galerie des paysages. E : effets du paysage ; panneau visible sur la TV.
-R : régie dans une seconde fenêtre du même PC. Déployer « Effets du décor »
+R : régie dans une seconde fenêtre du même PC. Déployer « Effets en direct »
 pour agir en direct sans afficher les réglages au public. Utiliser un bureau
 étendu, pas dupliqué. Garder la régie sur le portable et F sur la TV.
 Si le navigateur bloque le pupitre, autoriser la fenêtre surgissante.
@@ -87,5 +114,5 @@ Les nouveaux sons sont des créations synthétiques stéréo, pas des prises
 de son naturalistes. Le générateur dans atelier/ est facultatif et nécessite
 NumPy, SciPy et FFmpeg ; ne le lancer que pour régénérer les huit fichiers.
 Pour refaire le fichier autonome depuis le ZIP extrait, exécuter :
-python assembler.py MundoKai-V7.html
+python assembler.py MundoKai-V8.html
 Aucune de ces étapes n’est nécessaire pour jouer.

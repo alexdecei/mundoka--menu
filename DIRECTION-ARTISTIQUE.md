@@ -44,3 +44,11 @@ Le visage avant le décor, le nom avant le métier, les actions avant le passé.
 2. Sur le lac, passer de l’original à l’aube, puis au couchant. Contrôler le raccord du feu, de la tente et de l’île. Tester les mêmes effets dans un intérieur.
 3. Couper la météo, tester V puis M, faire le noir avec B et restaurer. Les commandes de la régie ne doivent pas apparaître sur l’écran public.
 4. Tester aussi le fichier assemblé. Comparer le résultat à la version précédente avant de modifier la palette ou les polices.
+
+## Entrées de PNJ · V8
+
+Le contraste avec le calme du paysage fait le choc. Une seule impulsion : le fond glisse, le portrait arrive de droite, le nom arrive en contretemps de gauche. À 395 ms, impact stéréo, bref blanchiment chaud et petit recul du cadre. La citation n’apparaît qu’après le nom. Le plan se stabilise ensuite pour laisser parler la table. Pas de musique.
+
+Quatre portraits détourés originaux, un fond commun vermillon, noir et or, sept biomes réemployés. Même cadre proportionnel en régie et en projection. La répétition reste silencieuse pour ne pas gâcher la surprise si les deux fenêtres partagent leur sortie audio. Le mode fixe retire aussi l’éclair. Le son reste indépendant.
+
+Pour une nouvelle fiche : voir la galerie dans production/ui/entree.js. Le lieu doit appartenir aux tableaux publics hors carte. Tester le portrait avec les deux fonds, une citation longue et le retour depuis un interlude. Le bruitage est généré par atelier/impact.py (NumPy et SciPy uniquement pour la régénération).

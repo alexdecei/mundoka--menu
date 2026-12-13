@@ -1,6 +1,6 @@
 # MundoKaï — La part des fées
 
-Écran d'ambiance pour une partie de jeu de rôle sur table. La V7 propose cinq personnages, dix tableaux dont deux révélations, deux interludes et une régie séparée pour le meneur de jeu.
+Écran d'ambiance pour une partie de jeu de rôle sur table. La V8 propose cinq personnages joueurs, quatre entrées de PNJ personnalisables, dix tableaux dont deux révélations, deux interludes et une régie séparée pour le meneur de jeu.
 
 ![Le dernier feu, bivouac au bord du lac](pack/peintures/camp.webp)
 
@@ -14,7 +14,8 @@ Pour une partie sur TV, utiliser un bureau étendu. Ouvrir la régie avec **R** 
 | --- | --- |
 | A | Galerie et interludes |
 | E | Effets du décor |
-| R | Régie du meneur de jeu |
+| R | Ouvrir la régie MJ ou lui redonner le focus |
+| 5 | Faire entrer le Chevalier |
 | F | Plein écran |
 | B | Noir et silence, puis retour |
 | M / V | Son / animations |
@@ -23,7 +24,15 @@ Pour une partie sur TV, utiliser un bureau étendu. Ouvrir la régie avec **R** 
 
 [Guide complet](LISEZ-MOI.txt) · [Carnet du MJ — contient des révélations](CARNET-MJ.txt)
 
-## Découvrir la V7
+## Une entrée en scène en 30 secondes
+
+1. Sur l’accueil, cliquer sur **Régie MJ**. À gauche, choisir *À marée basse* et envoyer le décor.
+2. À droite, choisir *Alba*. Modifier le titre ou la réplique. Tester le fond **Boss** puis **Biome** avec **Aperçu privé** : cette répétition est muette, dans la régie uniquement.
+3. À gauche, préparer *La Coque renversée*. Cocher **Afficher ce décor après le PNJ**, puis **Envoyer le PNJ**. La TV passera du quai à Alba puis à l’auberge. Sans la case, on revient au quai. **Échap** retire le portrait sans enchaîner.
+
+Les portraits importés et les textes restent en mémoire uniquement, jusqu’à fermeture de la régie. Le bruitage peut être coupé sans perdre les sons du décor. L’animation est remplacée par une image fixe en mode mouvement réduit.
+
+## Ambiances
 
 Dans **Ambiances → Le dernier feu**, appuyer sur **E** puis sélectionner **Aube**. Pour faire tomber la nuit en partie, choisir d’abord la durée du fondu, puis **Original** pour le clair de lune ou **Nuit** pour un bleu plus dense. Les autres lieux, sauf la carte, utilisent des variations d’éclairage sur la même peinture. Les réglages de chaque décor sont conservés pendant la séance.
 
@@ -41,7 +50,7 @@ Vent et pluie ont leurs propres couches sonores. Aucune musique. Avec deux à ci
 Pour produire une version autonome contenant tous les médias, exécuter à la racine avec Python 3 :
 
 ```sh
-python assembler.py MundoKai-V7.html
+python assembler.py MundoKai-V8.html
 ```
 
 Le fichier généré ne remplace pas les sources. Les scènes cachées dans la galerie restent accessibles à toute personne qui consulte les fichiers.

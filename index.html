@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MundoKaï — La part des fées</title>
-<link rel="stylesheet" href="reference/encre.css"><link rel="stylesheet" href="edition/scene.css"><link rel="stylesheet" href="v3/lisiere.css"><link rel="stylesheet" href="production/ui/ambre.css"><link rel="stylesheet" href="production/ui/climat.css"><link rel="stylesheet" href="production/ui/itineraire.css"><link rel="stylesheet" href="production/ui/patine.css"></head>
+<link rel="stylesheet" href="reference/encre.css"><link rel="stylesheet" href="edition/scene.css"><link rel="stylesheet" href="v3/lisiere.css"><link rel="stylesheet" href="production/ui/ambre.css"><link rel="stylesheet" href="production/ui/climat.css"><link rel="stylesheet" href="production/ui/itineraire.css"><link rel="stylesheet" href="production/ui/patine.css"><link rel="stylesheet" href="production/ui/entree.css"></head>
 <body><noscript style="position:fixed;inset:0;z-index:90;background:#102019;color:ivory;padding:12%;font:24px serif">Téléchargez ce fichier, puis ouvrez-le avec Chrome, Firefox ou Edge. Cet aperçu ne permet pas de lancer la scène.</noscript><main id="ecran">
 <section id="home"><div class="sigle">
 <div class="emblem"><div class="sceau"><b></b><i></i><i></i><i></i><i></i></div></div>
 <h1>MundoKaï</h1><div class="sous">La part des fées</div>
 <nav><button id="new" class="selected">Nouvelle partie</button><button id="amb">Ambiances</button><button id="help">Commandes</button></nav>
-</div></section>
+</div><button id="regieMJ" aria-label="Régie MJ">Régie MJ <kbd>R</kbd></button></section>
 <section id="cast" hidden>
 <div id="canopy" aria-hidden="true"></div>
 <div id="halo" aria-hidden="true"><canvas id="dial" width="1040" height="1040"></canvas></div>
@@ -37,8 +37,8 @@
 <dialog id="aide"><div class="aidetitre">Commandes</div><dl>
 <dt>← →</dt><dd>Parcourir les portraits</dd><dt>A · V</dt><dd>Ambiances · Mouvement</dd>
 <dt>Entrée</dt><dd>Choisir ou libérer</dd><dt>Espace</dt><dd>Commencer ou mettre en pause</dd>
-<dt>R</dt><dd>Ouvrir la régie</dd><dt>B</dt><dd>Faire le noir ou rétablir</dd>
+<dt>R</dt><dd>Régie MJ · 5 : Chevalier</dd><dt>B</dt><dd>Faire le noir ou rétablir</dd>
 <dt>E · X</dt><dd>Effets du décor · Éclair</dd><dt>1 – 3</dt><dd>Large · Quai · Carte</dd><dt>F · M</dt><dd>Plein écran · Son</dd>
-<dt>Échap</dt><dd>Revenir en arrière</dd></dl><p id="pop" hidden>Autorisez les fenêtres surgissantes pour ouvrir la régie.</p><button id="fermer">Fermer</button></dialog>
-<div id="noir" hidden></div></main>
-<script src="reference/data.js"></script><script src="v3/personnages.js"></script><script src="production/ui/fiches.js"></script><script src="production/ui/eclats.js"></script><script src="production/ui/jeu.js"></script><script src="production/ui/climat.js"></script><script src="production/ui/ciel.js"></script><script src="production/ui/patine.js"></script><script src="production/ui/ambiance.js"></script></body></html>
+<dt>Échap</dt><dd>Retirer le PNJ ou revenir</dd></dl><p id="pop" hidden>Autorisez les fenêtres surgissantes pour ouvrir la régie.</p><button id="fermer">Fermer</button></dialog>
+<div id="entree" class="frise" hidden></div><div id="noir" hidden></div></main>
+<script src="reference/data.js"></script><script src="v3/personnages.js"></script><script src="production/ui/fiches.js"></script><script src="production/ui/eclats.js"></script><script src="production/ui/entree.js"></script><script src="production/ui/jeu.js"></script><script src="production/ui/climat.js"></script><script src="production/ui/ciel.js"></script><script src="production/ui/patine.js"></script><script src="production/ui/projection.js"></script><script src="production/ui/ambiance.js"></script></body></html>

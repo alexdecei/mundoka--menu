@@ -19,7 +19,7 @@ def script(m):
  for root in ['art','paints']:
   s=s.replace("'+%s+'compagnie-'+p.atlas+'.webp)'"%root,"'+asset(%s+'compagnie-'+p.atlas+'.webp')+')'"%root)
  s=s.replace("location.hash.slice(1)","window.sessionCode").replace("location.protocol==='file:'?'*':location.origin","window.origin==='null'?'*':window.origin").replace("e.origin!==location.origin","e.origin!==window.origin")
- s=s.replace("controller=window.open('PUPITRE.html#'+nonce,'_blank','popup,width=410,height=845');","controller=deskWindow(nonce);")
+ s=s.replace("controller=window.open('PUPITRE.html#'+nonce,'_blank','popup,width=940,height=890');","controller=deskWindow(nonce);")
  return '<script>'+s+'</script>'
 def inline(n):
  html=re.sub('<link rel="stylesheet" href="([^"]+)">',style,read(n))
@@ -32,7 +32,7 @@ function asset(name){if(!files[name])throw Error('Média absent : '+name);return
 """+''.join('files['+js(k)+']=["data:'+mime+';base64,",\n'+',\n'.join('"'+raw[i:i+4096]+'"' for i in range(0,len(raw),4096))+'].join("");\n' for k,(mime,raw) in items.items())+"""
 function inject(html){return html.replace(/@@([^@]+)@@/g,(_,name)=>asset(name))}
 function deskWindow(code){
- const w=window.open('','_blank','popup,width=410,height=845');
+ const w=window.open('','_blank','popup,width=940,height=890');
  if(!w)return null;
  w.document.open();w.sessionCode=code;w.bundleAsset=asset;
  w.document.write(inject("""+js(desk)+"""));w.document.close();return w
